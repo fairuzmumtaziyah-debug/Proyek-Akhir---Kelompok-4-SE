@@ -1,0 +1,281 @@
+fileFormatVersion: 2
+guid: 4c1f5a45a9baf2847a0a08d1c9a74f12
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Apron
+    second: {fileID: 2100000, guid: 28c4d99b04da54d4a8a121f309a11d3b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Banner_1
+    second: {fileID: 2100000, guid: 6bdfec44776455043a4d7d1fe2bdf82f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Banner_2
+    second: {fileID: 2100000, guid: 3d3352a7c31469942b9514ab7c22a8be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Banner_3
+    second: {fileID: 2100000, guid: 94857d3171459554382b5559ad606e8a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Banner_4
+    second: {fileID: 2100000, guid: a0dc1e676d9b0ce42906bbcecfbce043, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Banner_5
+    second: {fileID: 2100000, guid: 9867e20ef8b31744485ebe99a74a97c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Blue
+    second: {fileID: 2100000, guid: 813e3191db7de1c40a88fd22d8e78ef2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Chrome
+    second: {fileID: 2100000, guid: 063225892aa70ba44ba9fe08f230bbef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Concrete
+    second: {fileID: 2100000, guid: eb2d95acaa06e2f459334d14a1f0736a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_DarkSteel
+    second: {fileID: 2100000, guid: 937154f28f0063645b03933bc8ed6877, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Glass
+    second: {fileID: 2100000, guid: be24f322112d3f247a7a6570d875f50b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Gratis
+    second: {fileID: 2100000, guid: e876316f0ae992b419671bdd03c46032, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Green
+    second: {fileID: 2100000, guid: e2f54df208f3de6418be7f7d1798a876, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Harmonika
+    second: {fileID: 2100000, guid: 2d619aecefea8554db8ee3242c2cff99, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_IntChiller
+    second: {fileID: 2100000, guid: a0facc136282dbc41b39b55f15dae2fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_IntFloor
+    second: {fileID: 2100000, guid: e486bb0d7128e2d4abfac2e59e5567a3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_IntLight
+    second: {fileID: 2100000, guid: 517d0fa90425a3049b0e101e70b9b29a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_IntShelves
+    second: {fileID: 2100000, guid: e8c07b8d08923274fb8936f9a0d67bf5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Lightbox
+    second: {fileID: 2100000, guid: 7560fee36a4cc964389fcf9be95fac55, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_LouverSilver
+    second: {fileID: 2100000, guid: 4832dffb8070543418679e45ce69be75, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_MeterGrey
+    second: {fileID: 2100000, guid: a5194fc07a9c0b84aacb4bd7653fa031, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_OffWhite
+    second: {fileID: 2100000, guid: 85e3547bcd12d194f9bd9f09c38255eb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_PointDecal
+    second: {fileID: 2100000, guid: 7f43e40477cc03f47a2b857a55472cfa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_PointMenu
+    second: {fileID: 2100000, guid: 4126f9a3400510841b0d32eb88e38693, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Red
+    second: {fileID: 2100000, guid: 124ee92753e294141ae4ebcebf789d59, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_SafetyYellow
+    second: {fileID: 2100000, guid: 7a9f3e21b4c84d629e15a8c3f7d24b10, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_SideTrim
+    second: {fileID: 2100000, guid: f20c7351517a59442a42883d4959670c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_Terrace
+    second: {fileID: 2100000, guid: e3e1c6d04b291d74bbd6892ef750106e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_TrashBeige
+    second: {fileID: 2100000, guid: 793866cd48869c244a28acd7e20817b1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_WarmBulb
+    second: {fileID: 2100000, guid: 75b73e1b52787d84582d36cf84193e1a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_White
+    second: {fileID: 2100000, guid: 106ea0ae37f1b77488428c897efadc0a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_WoodACP
+    second: {fileID: 2100000, guid: 0c187379393127f409b7f54c19e3030f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Indo_WoodBar
+    second: {fileID: 2100000, guid: 9bfb915b9b43050428ad5c2c6df70619, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
