@@ -2,6 +2,136 @@
     "name": "InputSystem_Actions",
     "maps": [
         {
+            "name":  "Jelajah XR",
+            "id":  "8d5c24d8-f7e7-42d9-8153-5b704f85db7e",
+            "actions":  [
+                            {
+                                "name":  "Move",
+                                "type":  "Value",
+                                "id":  "6c822799-8b33-436e-b8dc-8402fa0133f1",
+                                "expectedControlType":  "Vector2",
+                                "processors":  "",
+                                "interactions":  "",
+                                "initialStateCheck":  true
+                            },
+                            {
+                                "name":  "Turn",
+                                "type":  "Value",
+                                "id":  "4ff4c3b2-dee8-45cb-b360-30b742317fa5",
+                                "expectedControlType":  "Vector2",
+                                "processors":  "",
+                                "interactions":  "",
+                                "initialStateCheck":  true
+                            },
+                            {
+                                "name":  "Head Position",
+                                "type":  "Value",
+                                "id":  "8fd2752d-b18b-486a-a7fd-9d58b90520b0",
+                                "expectedControlType":  "Vector3",
+                                "processors":  "",
+                                "interactions":  "",
+                                "initialStateCheck":  true
+                            },
+                            {
+                                "name":  "Head Rotation",
+                                "type":  "Value",
+                                "id":  "975aea82-984c-44af-b9eb-79c38546b515",
+                                "expectedControlType":  "Quaternion",
+                                "processors":  "",
+                                "interactions":  "",
+                                "initialStateCheck":  true
+                            },
+                            {
+                                "name":  "Head Tracking",
+                                "type":  "Value",
+                                "id":  "cbdeb640-37ef-4961-997a-7d832060d973",
+                                "expectedControlType":  "Integer",
+                                "processors":  "",
+                                "interactions":  "",
+                                "initialStateCheck":  true
+                            }
+                        ],
+            "bindings":  [
+                             {
+                                 "name":  "",
+                                 "id":  "60aa9c23-897e-470f-9da5-69092e6f0b5e",
+                                 "path":  "\u003cXRController\u003e{LeftHand}/thumbstick",
+                                 "interactions":  "",
+                                 "processors":  "",
+                                 "groups":  "",
+                                 "action":  "Move",
+                                 "isComposite":  false,
+                                 "isPartOfComposite":  false
+                             },
+                             {
+                                 "name":  "",
+                                 "id":  "a711a276-87d9-42dc-a4a9-512422bb2029",
+                                 "path":  "\u003cXRController\u003e{LeftHand}/joystick",
+                                 "interactions":  "",
+                                 "processors":  "",
+                                 "groups":  "",
+                                 "action":  "Move",
+                                 "isComposite":  false,
+                                 "isPartOfComposite":  false
+                             },
+                             {
+                                 "name":  "",
+                                 "id":  "5d5fc59f-ea87-44e7-b012-7e14cba9f836",
+                                 "path":  "\u003cXRController\u003e{RightHand}/thumbstick",
+                                 "interactions":  "",
+                                 "processors":  "",
+                                 "groups":  "",
+                                 "action":  "Turn",
+                                 "isComposite":  false,
+                                 "isPartOfComposite":  false
+                             },
+                             {
+                                 "name":  "",
+                                 "id":  "75279143-8e7f-4b1c-83d9-89788c283335",
+                                 "path":  "\u003cXRController\u003e{RightHand}/joystick",
+                                 "interactions":  "",
+                                 "processors":  "",
+                                 "groups":  "",
+                                 "action":  "Turn",
+                                 "isComposite":  false,
+                                 "isPartOfComposite":  false
+                             },
+                             {
+                                 "name":  "",
+                                 "id":  "b32b8b0d-53ea-4af5-a84d-6f43f2317f8b",
+                                 "path":  "\u003cXRHMD\u003e/centerEyePosition",
+                                 "interactions":  "",
+                                 "processors":  "",
+                                 "groups":  "",
+                                 "action":  "Head Position",
+                                 "isComposite":  false,
+                                 "isPartOfComposite":  false
+                             },
+                             {
+                                 "name":  "",
+                                 "id":  "e7eabcd8-9acb-43d9-a393-33f3aed4f838",
+                                 "path":  "\u003cXRHMD\u003e/centerEyeRotation",
+                                 "interactions":  "",
+                                 "processors":  "",
+                                 "groups":  "",
+                                 "action":  "Head Rotation",
+                                 "isComposite":  false,
+                                 "isPartOfComposite":  false
+                             },
+                             {
+                                 "name":  "",
+                                 "id":  "09a85ecc-577e-45f5-aae1-83cd854f49b1",
+                                 "path":  "\u003cXRHMD\u003e/trackingState",
+                                 "interactions":  "",
+                                 "processors":  "",
+                                 "groups":  "",
+                                 "action":  "Head Tracking",
+                                 "isComposite":  false,
+                                 "isPartOfComposite":  false
+                             }
+                         ]
+        },
+        {
             "name": "Player",
             "id": "df70fa95-8a34-4494-b137-73ab6b9c7d37",
             "actions": [
