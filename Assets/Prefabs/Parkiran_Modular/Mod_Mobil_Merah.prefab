@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 137636874609524793}
   - component: {fileID: 6349722893231423591}
   - component: {fileID: 574046973572754721}
+  - component: {fileID: 511837929535435541}
   m_Layer: 0
   m_Name: Mod_Mobil_Merah
   m_TagString: Untagged
@@ -116,3 +117,28 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4.319992, y: 1.3699999, z: 2.040001}
   m_Center: {x: -0.0000076293945, y: 0.68499994, z: -0.0000038146973}
+--- !u!143 &511837929535435541
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3114726287354758656}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2.7399998
+  m_Radius: 2.160004
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
