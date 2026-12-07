@@ -61,7 +61,10 @@ public sealed class UniversalCarDriveController : MonoBehaviour
     [SerializeField, Min(5f)] private float maxReverseSpeedKmh = 40f;
     [SerializeField, Min(0f)] private float antiRollStiffness = 6500f;
     [SerializeField, Min(0f)] private float downforceCoefficient = 18f;
-    [SerializeField, Range(0f, 1f)] private float frontTorqueRatio = 0.3f;
+
+    [Header("Penggerak Roda (0% = Belakang/RWD, 50% = AWD, 100% = Depan/FWD)")]
+    [Tooltip("Persentase tenaga mesin ke roda depan. Sisa persen (100 - nilai ini) otomatis masuk ke roda belakang.")]
+    [SerializeField, Range(0, 100)] private int persenTenagaDepan = 30;
 
     [Header("Lampu Rem Opsional")]
     [SerializeField] private Renderer taillightRenderer;
@@ -680,11 +683,12 @@ public sealed class UniversalCarDriveController : MonoBehaviour
 
         IsBraking = brakingNow;
 
-        float rearRatio = 1f - frontTorqueRatio;
-        wheelFL.motorTorque = driveTorque * frontTorqueRatio;
-        wheelFR.motorTorque = driveTorque * frontTorqueRatio;
-        wheelRL.motorTorque = driveTorque * rearRatio;
-        wheelRR.motorTorque = driveTorque * rearRatio;
+        float rasioDepan = Mathf.Clamp01(persenTenagaDepan * 0.01f);
+        float rasioBelakang = 1f - rasioDepan;
+        wheelFL.motorTorque = driveTorque * rasioDepan;
+        wheelFR.motorTorque = driveTorque * rasioDepan;
+        wheelRL.motorTorque = driveTorque * rasioBelakang;
+        wheelRR.motorTorque = driveTorque * rasioBelakang;
 
         float frontBrake = appliedBrake * (frontBrakeBias * 2f);
         float rearBrake = appliedBrake * ((1f - frontBrakeBias) * 2f);
@@ -717,7 +721,7 @@ public sealed class UniversalCarDriveController : MonoBehaviour
         if (groundedL)
             rb.AddForceAtPosition(left.transform.up * -antiRollForce, left.transform.position);
         if (groundedR)
-            rb.AddForceAtPosition(right.transform.up * -antiRollForce, right.transform.position);
+            rb.AddForceAtPosition(right.transform.up * antiRollForce, right.transform.position);
     }
 
     private void UpdateWheelVisuals()
