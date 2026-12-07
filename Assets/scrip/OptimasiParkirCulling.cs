@@ -145,10 +145,10 @@ public class OptimasiParkirCulling : MonoBehaviour
         "F3 ganti level (Off/Quality/Balanced/Performance) · L LOD · K CSV · U panel");
 
     static readonly Rect _rectTersembunyi = new Rect(12f, 8f, 300f, 20f);
-    static readonly Rect _rectKiri = new Rect(10f, 10f, 345f, 188f);
-    static readonly Rect _rectKontrol = new Rect(14f, 204f, 640f, 18f);
+    Rect _rectKiri = new Rect(10f, 10f, 290f, 120f);
+    Rect _rectKanan = new Rect(10f, 10f, 265f, 120f);
+    Rect _rectKontrol = new Rect(14f, 140f, 640f, 20f);
 
-    Rect _rectKanan;
     int _lebarLayar = -1;
     bool _styleSiap;
     GUIStyle _stBox, _stLabelKecil;
@@ -836,9 +836,14 @@ public class OptimasiParkirCulling : MonoBehaviour
             {
                 alignment = TextAnchor.UpperLeft,
                 fontSize = 12,
-                richText = true
+                richText = true,
+                padding = new RectOffset(10, 10, 8, 8)
             };
-            _stLabelKecil = new GUIStyle(GUI.skin.label) { fontSize = 11 };
+            _stLabelKecil = new GUIStyle(GUI.skin.label)
+            {
+                fontSize = 11,
+                wordWrap = true
+            };
             _styleSiap = true;
         }
 
@@ -851,8 +856,17 @@ public class OptimasiParkirCulling : MonoBehaviour
         if (_lebarLayar != Screen.width)
         {
             _lebarLayar = Screen.width;
-            _rectKanan = new Rect(_lebarLayar - 325f, 10f, 315f, 188f);
+            float maxLebar = Mathf.Max(200f, (_lebarLayar - 30f) * 0.5f);
+            _rectKiri.width = Mathf.Min(290f, maxLebar);
+            _rectKanan.width = Mathf.Min(265f, maxLebar);
+            _rectKanan.x = _lebarLayar - _rectKanan.width - 10f;
+            _rectKontrol.width = Mathf.Max(200f, _lebarLayar - 28f);
         }
+
+        _rectKiri.height = _stBox.CalcHeight(_kontenKiri, _rectKiri.width);
+        _rectKanan.height = _stBox.CalcHeight(_kontenKanan, _rectKanan.width);
+        _rectKontrol.y = 10f + Mathf.Max(_rectKiri.height, _rectKanan.height) + 4f;
+        _rectKontrol.height = _stLabelKecil.CalcHeight(_kontenKontrol, _rectKontrol.width);
 
         GUI.Box(_rectKiri, _kontenKiri, _stBox);
         GUI.Box(_rectKanan, _kontenKanan, _stBox);

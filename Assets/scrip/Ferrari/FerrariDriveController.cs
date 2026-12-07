@@ -65,6 +65,10 @@ public sealed class FerrariDriveController : MonoBehaviour
     [SerializeField, Min(0f)] private float antiRollStiffness = 7500f;
     [SerializeField, Min(0f)] private float downforceCoefficient = 24f;
 
+    [Header("Penggerak Roda (0% = Belakang/RWD, 50% = AWD, 100% = Depan/FWD)")]
+    [Tooltip("Persentase tenaga mesin ke roda depan. Sisa persen (100 - nilai ini) otomatis masuk ke roda belakang.")]
+    [SerializeField, Range(0, 100)] private int persenTenagaDepan = 25;
+
     [Header("Lampu Rem Belakang")]
     [SerializeField] private Renderer taillightRenderer;
     [SerializeField] private string taillightMaterialKeyword = "Red_glass";
@@ -515,11 +519,13 @@ public sealed class FerrariDriveController : MonoBehaviour
 
         IsBraking = brakingNow;
 
-        // Distribusi AWD sporty 25% depan / 75% belakang agar akselerasi cepat & stabil.
-        wheelFL.motorTorque = driveTorque * 0.25f;
-        wheelFR.motorTorque = driveTorque * 0.25f;
-        wheelRL.motorTorque = driveTorque * 0.75f;
-        wheelRR.motorTorque = driveTorque * 0.75f;
+        // Distribusi tenaga depan/belakang berdasarkan persentase (default 25% depan / 75% belakang).
+        float rasioDepan = Mathf.Clamp01(persenTenagaDepan * 0.01f);
+        float rasioBelakang = 1f - rasioDepan;
+        wheelFL.motorTorque = driveTorque * rasioDepan;
+        wheelFR.motorTorque = driveTorque * rasioDepan;
+        wheelRL.motorTorque = driveTorque * rasioBelakang;
+        wheelRR.motorTorque = driveTorque * rasioBelakang;
 
         // Distribusi rem realistis: rem depan bekerja lebih keras dibanding belakang (default 72% depan / 28% belakang).
         float frontBrake = appliedBrake * (frontBrakeBias * 2f);
@@ -553,7 +559,7 @@ public sealed class FerrariDriveController : MonoBehaviour
         if (groundedL)
             rb.AddForceAtPosition(left.transform.up * -antiRollForce, left.transform.position);
         if (groundedR)
-            rb.AddForceAtPosition(right.transform.up * -antiRollForce, right.transform.position);
+            rb.AddForceAtPosition(right.transform.up * antiRollForce, right.transform.position);
     }
 
     private void UpdateWheelVisuals()

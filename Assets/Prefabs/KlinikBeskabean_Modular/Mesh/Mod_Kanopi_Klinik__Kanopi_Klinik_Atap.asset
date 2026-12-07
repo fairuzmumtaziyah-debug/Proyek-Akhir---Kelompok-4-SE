@@ -1,0 +1,181 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!43 &4300000
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Mod_Kanopi_Klinik__Kanopi_Klinik_Atap
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 36
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 24
+    localAABB:
+      m_Center: {x: 0.0000038146973, y: 2.7799993, z: 0}
+      m_Extent: {x: 2.3250008, y: 0.10000086, z: 1.449997}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 0
+  m_KeepVertices: 0
+  m_KeepIndices: 0
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200000002000300040005000600040006000700080009000a0008000a000b000c000d000e000c000e000f00100011001200100012001300140015001600140016001700y
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 24
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1152
+    _typelessdata: e0cc14401c852b408099b93f00000000000080bf0000c034000080bf00000000000000000000803f7b143240666622c0c0cc14c01c852b408099b93f00000000000080bf0000c034000080bf00000000000000000000803fb91e8d40666622c0c0cc14c018852b408099b9bf00000000000080bf0000c034000080bf00000000000000000000803fb91e8d4047e1c2bfe0cc144018852b408099b9bf00000000000080bf0000c034000080bf00000000000000000000803f7b14324047e1c2bfe0cc1440ec5138408099b93f000000000000803f0000c0b4000080bf0000000000000000000080bf7b143240666622c0e0cc1440e85138408099b9bf000000000000803f0000c0b4000080bf0000000000000000000080bf7b14324047e1c2bfc0cc14c0e85138408099b9bf000000000000803f0000c0b4000080bf0000000000000000000080bfb91e8d4047e1c2bfc0cc14c0ec5138408099b93f000000000000803f0000c0b4000080bf0000000000000000000080bfb91e8d40666622c0e0cc14401c852b408099b93f000000000000c0340000803f000080bf0000000000000000000080bf7b14324085eb713fe0cc1440ec5138408099b93f000000000000c0340000803f000080bf0000000000000000000080bf7b14324085eb813fc0cc14c0ec5138408099b93f000000000000c0340000803f000080bf0000000000000000000080bfb91e8d4085eb813fc0cc14c01c852b408099b93f000000000000c0340000803f000080bf0000000000000000000080bfb91e8d4085eb713fc0cc14c01c852b408099b93f000080bf0000000000000080000000000000803f00000000000080bf666622c085eb713fc0cc14c0ec5138408099b93f000080bf0000000000000080000000000000803f00000000000080bf666622c085eb813fc0cc14c0e85138408099b9bf000080bf0000000000000080000000000000803f00000000000080bf47e1c2bf85eb813fc0cc14c018852b408099b9bf000080bf0000000000000080000000000000803f00000000000080bf47e1c2bf85eb713fc0cc14c018852b408099b9bf000000000000c0b4000080bf000080bf00000000000000000000803fb91e8d4085eb713fc0cc14c0e85138408099b9bf000000000000c0b4000080bf000080bf00000000000000000000803fb91e8d4085eb813fe0cc1440e85138408099b9bf000000000000c0b4000080bf000080bf00000000000000000000803f7b14324085eb813fe0cc144018852b408099b9bf000000000000c0b4000080bf000080bf00000000000000000000803f7b14324085eb713fe0cc144018852b408099b9bf0000803f0000000000000000000000000000803f000000000000803f47e1c2bf85eb713fe0cc1440e85138408099b9bf0000803f0000000000000000000000000000803f000000000000803f47e1c2bf85eb813fe0cc1440ec5138408099b93f0000803f0000000000000000000000000000803f000000000000803f666622c085eb813fe0cc14401c852b408099b93f0000803f0000000000000000000000000000803f000000000000803f666622c085eb713f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 0.0000038146973, y: 2.7799993, z: 0}
+    m_Extent: {x: 2.3250008, y: 0.10000086, z: 1.449997}
+  m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 8.163265
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: -1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
