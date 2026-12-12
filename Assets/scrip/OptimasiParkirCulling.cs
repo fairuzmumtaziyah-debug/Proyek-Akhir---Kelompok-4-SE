@@ -9,8 +9,8 @@ using Unity.Profiling;
 #endif
 
 /// <summary>
-/// Sistem optimasi visibilitas, bayangan, lampu, dan GPU Instancing 4 tingkat
-/// (Off, Quality, Balanced, Performance) untuk menjaga frame-time tetap rendah saat menjelajah maupun mengemudi.
+/// Sistem optimasi visibilitas, bayangan, lampu, dan GPU Instancing 5 tingkat
+/// (Off, Quality, Balanced, Performance, UltraPerformance) untuk menjaga frame-time tetap rendah saat menjelajah maupun mengemudi.
 /// </summary>
 public class OptimasiParkirCulling : MonoBehaviour
 {
@@ -19,7 +19,8 @@ public class OptimasiParkirCulling : MonoBehaviour
         Off = 0,
         Quality = 1,
         Balanced = 2,
-        Performance = 3
+        Performance = 3,
+        UltraPerformance = 4
     }
 
     private struct KonfigurasiPreset
@@ -50,7 +51,7 @@ public class OptimasiParkirCulling : MonoBehaviour
     public Camera kameraUtama;
 
     [Header("Preset Optimasi (F3 untuk ganti level)")]
-    [Tooltip("Tingkat optimasi aktif (tekan F3 saat Play untuk ganti: Off -> Quality -> Balanced -> Performance).")]
+    [Tooltip("Tingkat optimasi aktif (tekan F3 saat Play untuk ganti: Off -> Quality -> Balanced -> Performance -> UltraPerformance).")]
     public PresetOptimasi presetAktif = PresetOptimasi.Balanced;
 
     [Header("Pengaturan Tambahan")]
@@ -66,18 +67,25 @@ public class OptimasiParkirCulling : MonoBehaviour
     [Tooltip("Batas radius (meter) klasifikasi objek sedang (mobil parkir, pohon, kios).")]
     [Range(6f, 20f)] public float batasRadiusSedang = 12.0f;
 
+    [Header("Anggaran Segitiga per Frame")]
+    [Tooltip("Sesuaikan jarak gambar dan bayangan otomatis saat preset Performance atau UltraPerformance melebihi anggaran segitiga Kelompok 4 (200.000).")]
+    public bool kendalikanSegitiga = true;
+    [Min(1)] public int batasSegitigaFrame = 200_000;
+
     [Header("HUD & Pemantauan")]
     public bool tampilkanPanel = true;
     [Range(0.1f, 0.5f)] public float intervalRefreshHud = 0.2f;
 
-    // --- struktur data flat (cache-friendly, 0 B GC saat runtime) ---
+    // --- struktur data flat (cache komponen dan status yang sudah diterapkan) ---
     struct DataObjek
     {
         public Transform transform;
         public Renderer[] renderers;
         public ShadowCastingMode[] shadowAsli;
         public Light[] lights;
-        public LODGroup lodGroup;
+        public bool[] renderOffAsli;
+        public bool tampil;
+        public bool shadowDipangkas;
         public Vector3 offsetPusatLokal;
         public float radius;
         public byte kelasUkuran; // 0 = kecil, 1 = sedang, 2 = besar/gedung
@@ -103,6 +111,7 @@ public class OptimasiParkirCulling : MonoBehaviour
     // --- snapshot pengaturan awal (dipulihkan saat Off / OnDestroy) ---
     bool _snapshotTersimpan;
     float _origFarClip;
+    bool _origUseOcclusionCulling;
     float _origShadowDistance;
     int _origShadowCascades;
     ShadowResolution _origShadowResolution;
@@ -119,9 +128,12 @@ public class OptimasiParkirCulling : MonoBehaviour
     int _jmlLuarKamera;
     int _jmlLuarJarak;
     int _jmlShadowDipangkas;
-    int _jumlahLod;
+    LODGroup[] _grupLod;
+    bool _sudahStart;
+    bool _cullLampuTerpasang;
     int _triTotal;
-    int _triDigambar;
+    [SerializeField, HideInInspector] int _triAsetEditMode;
+    int _triDigambar = -1;
     bool _lodMenyala = true;
     float _msRerata = 16.7f;
 
@@ -142,7 +154,7 @@ public class OptimasiParkirCulling : MonoBehaviour
     readonly GUIContent _kontenKanan = new GUIContent();
     static readonly GUIContent _kontenTersembunyi = new GUIContent("panel optimasi disembunyikan - tekan U");
     static readonly GUIContent _kontenKontrol = new GUIContent(
-        "F3 ganti level (Off/Quality/Balanced/Performance) · L LOD · K CSV · U panel");
+        "F3 ganti level (Off/Quality/Balanced/Performance/UltraPerformance) · L LOD · K CSV · U panel");
 
     static readonly Rect _rectTersembunyi = new Rect(12f, 8f, 300f, 20f);
     Rect _rectKiri = new Rect(10f, 10f, 290f, 120f);
@@ -154,16 +166,34 @@ public class OptimasiParkirCulling : MonoBehaviour
     GUIStyle _stBox, _stLabelKecil;
 
     int _prevDirender = -1, _prevLuarKamera = -1, _prevLuarJarak = -1, _prevShadowPangkas = -1;
-    int _prevTriDigambar = -1;
     PresetOptimasi _prevHudPreset = (PresetOptimasi)(-1);
-    bool _prevLodMenyala = true;
+    bool _layoutHudBerubah = true;
     float _waktuRefreshHudBerikutnya;
+    const int TingkatMaks = 4;
+    int _tingkatAnggaran, _puncakSegitiga, _frameEvaluasi;
+    bool _anggaranAktif, _pernahMemangkas, _cullingGroupSiap;
+    float _awalBebanRendah;
+    Vector3 _posisiFrameLalu, _arahFrameLalu;
+    Vector3 _posisiPangkas;
+    Quaternion _rotasiPangkas;
+    readonly Plane[] _frustumPlanes = new Plane[6];
 
 #if !UNITY_EDITOR
     ProfilerRecorder _triRecorder;
 #endif
 
     void Start()
+    {
+        _sudahStart = true;
+        MulaiPemantauan();
+    }
+
+    void OnEnable()
+    {
+        if (_sudahStart) MulaiPemantauan();
+    }
+
+    void MulaiPemantauan()
     {
         if (kameraUtama == null) kameraUtama = Camera.main;
         if (kameraUtama == null)
@@ -173,6 +203,8 @@ public class OptimasiParkirCulling : MonoBehaviour
             return;
         }
 
+        _konfigAktif = default;
+        _waktuRefreshHudBerikutnya = 0f;
         SimpanPengaturanAwal();
         BangunDaftarObjek();
         InisialisasiCullingGroup();
@@ -183,13 +215,7 @@ public class OptimasiParkirCulling : MonoBehaviour
 #endif
     }
 
-    void OnValidate()
-    {
-        if (Application.isPlaying && _objek != null && presetAktif != _presetTerpasang)
-            TerapkanPreset(presetAktif);
-    }
-
-    void OnDestroy()
+    void OnDisable()
     {
         if (_cullingGroup != null)
         {
@@ -198,6 +224,9 @@ public class OptimasiParkirCulling : MonoBehaviour
         }
 
         PulihkanSemuaAsetDanPengaturan();
+        _snapshotTersimpan = false;
+        _cullingGroupSiap = false;
+        _presetTerpasang = (PresetOptimasi)(-1);
 
 #if !UNITY_EDITOR
         if (_triRecorder.Valid) _triRecorder.Dispose();
@@ -207,6 +236,7 @@ public class OptimasiParkirCulling : MonoBehaviour
     void SimpanPengaturanAwal()
     {
         _origFarClip = kameraUtama.farClipPlane;
+        _origUseOcclusionCulling = kameraUtama.useOcclusionCulling;
         _origShadowDistance = QualitySettings.shadowDistance;
         _origShadowCascades = QualitySettings.shadowCascades;
         _origShadowResolution = QualitySettings.shadowResolution;
@@ -222,7 +252,10 @@ public class OptimasiParkirCulling : MonoBehaviour
         if (!_snapshotTersimpan) return;
 
         if (kameraUtama != null)
+        {
             kameraUtama.farClipPlane = _origFarClip;
+            kameraUtama.useOcclusionCulling = _origUseOcclusionCulling;
+        }
 
         QualitySettings.shadowDistance = _origShadowDistance;
         QualitySettings.shadowCascades = _origShadowCascades;
@@ -241,20 +274,87 @@ public class OptimasiParkirCulling : MonoBehaviour
             }
         }
 
+        if (!_lodMenyala && _grupLod != null)
+            foreach (LODGroup grup in _grupLod)
+                if (grup != null) grup.ForceLOD(-1);
+
         if (_objek != null)
         {
             for (int i = 0; i < _total; i++)
             {
                 ref DataObjek obj = ref _objek[i];
-                SetRenderObjek(in obj, true);
-                PulihkanShadowObjek(in obj);
-                if (cullLampuJuga) SetLampuObjek(in obj, true);
+                SetRenderObjek(ref obj, true);
+                SetShadowObjek(ref obj, false);
+                SetLampuObjek(ref obj, true);
             }
         }
     }
 
+    void OnValidate()
+    {
+#if UNITY_EDITOR
+        if (!Application.isPlaying && gameObject.scene.IsValid())
+            _triAsetEditMode = HitungTotalSegitigaTanpaBatch();
+#endif
+    }
+
+    int HitungTotalSegitigaTanpaBatch()
+    {
+        var cacheSegitiga = new Dictionary<Mesh, int>();
+        var lodAnak = new List<LODGroup>();
+        var lodRendah = new HashSet<Renderer>();
+        int total = 0;
+
+        Transform[] sumberInduk = (daftarIndukObjek != null && daftarIndukObjek.Length > 0)
+            ? daftarIndukObjek
+            : new Transform[] { transform };
+
+        for (int p = 0; p < sumberInduk.Length; p++)
+        {
+            Transform induk = sumberInduk[p];
+            if (induk == null) continue;
+
+            for (int c = 0; c < induk.childCount; c++)
+            {
+                Transform child = induk.GetChild(c);
+                if (!child.gameObject.activeInHierarchy) continue;
+
+                Renderer[] rends = child.GetComponentsInChildren<Renderer>(true);
+                if (rends.Length == 0) continue;
+
+                child.GetComponentsInChildren(true, lodAnak);
+                lodRendah.Clear();
+                foreach (LODGroup grup in lodAnak)
+                {
+                    if (!grup.enabled) continue;
+                    LOD[] tingkat = grup.GetLODs();
+                    for (int l = 1; l < tingkat.Length; l++)
+                        lodRendah.UnionWith(tingkat[l].renderers);
+                }
+                foreach (LODGroup grup in lodAnak)
+                {
+                    if (!grup.enabled || lodRendah.Count == 0) continue;
+                    LOD[] tingkat = grup.GetLODs();
+                    if (tingkat.Length > 0) lodRendah.ExceptWith(tingkat[0].renderers);
+                }
+                foreach (Renderer rend in rends)
+                    if (!lodRendah.Contains(rend)) total += SegitigaRenderer(rend, cacheSegitiga);
+            }
+        }
+        return total;
+    }
+
     void BangunDaftarObjek()
     {
+        _triTotal = 0;
+        bool adaStaticBatch = false;
+        var batchSudahDihitung = new HashSet<Mesh>();
+        var tempLod = new List<LODGroup>();
+        var lodAnak = new List<LODGroup>();
+        var materialRenderer = new List<Material>();
+        var lampuAnak = new List<Light>();
+        var cacheSegitiga = new Dictionary<Mesh, int>();
+        var lodRendah = new HashSet<Renderer>();
         var tempObjek = new List<DataObjek>(512);
         var tempDinamis = new List<int>(64);
         var matUnik = new HashSet<Material>();
@@ -281,16 +381,22 @@ public class OptimasiParkirCulling : MonoBehaviour
                 Bounds gabungan = rends[0].bounds;
                 var shadowAsli = new ShadowCastingMode[rends.Length];
 
+                bool[] renderOffAsli = null;
                 for (int r = 0; r < rends.Length; r++)
                 {
                     Renderer rend = rends[r];
                     if (r > 0) gabungan.Encapsulate(rend.bounds);
                     shadowAsli[r] = rend.shadowCastingMode;
 
-                    Material[] shared = rend.sharedMaterials;
-                    for (int m = 0; m < shared.Length; m++)
+                    if (rend.forceRenderingOff)
                     {
-                        Material mat = shared[m];
+                        renderOffAsli ??= new bool[rends.Length];
+                        renderOffAsli[r] = true;
+                    }
+                    rend.GetSharedMaterials(materialRenderer);
+                    for (int m = 0; m < materialRenderer.Count; m++)
+                    {
+                        Material mat = materialRenderer[m];
                         if (mat != null && matUnik.Add(mat))
                         {
                             tempMat.Add(new DataMaterialInstancing
@@ -302,17 +408,41 @@ public class OptimasiParkirCulling : MonoBehaviour
                     }
                 }
 
-                Light[] lights = cullLampuJuga ? child.GetComponentsInChildren<Light>(true) : null;
-                LODGroup lg = child.GetComponentInChildren<LODGroup>(true);
-
-                if (lg != null)
+                child.GetComponentsInChildren(true, lampuAnak);
+                lampuAnak.RemoveAll(lampu => !lampu.enabled);
+                child.GetComponentsInChildren(true, lodAnak);
+                lodRendah.Clear();
+                foreach (LODGroup grup in lodAnak)
                 {
-                    _jumlahLod++;
-                    lg.enabled = true;
-                    lg.ForceLOD(_lodMenyala ? -1 : 0);
+                    if (!grup.enabled) continue;
+                    tempLod.Add(grup);
+                    LOD[] tingkat = grup.GetLODs();
+                    for (int l = 1; l < tingkat.Length; l++)
+                        lodRendah.UnionWith(tingkat[l].renderers);
                 }
-
-                _triTotal += HitungSegitigaObjek(rends, lg);
+                // Renderer yang dipakai bersama oleh LOD 0 dan LOD lain tetap dihitung.
+                foreach (LODGroup grup in lodAnak)
+                {
+                    if (!grup.enabled || lodRendah.Count == 0) continue;
+                    LOD[] tingkat = grup.GetLODs();
+                    if (tingkat.Length > 0) lodRendah.ExceptWith(tingkat[0].renderers);
+                }
+                foreach (Renderer rend in rends)
+                {
+                    if (lodRendah.Contains(rend)) continue;
+                    if (rend.isPartOfStaticBatch)
+                    {
+                        adaStaticBatch = true;
+                        Mesh bm = rend is SkinnedMeshRenderer bsmr ? bsmr.sharedMesh
+                            : (rend.TryGetComponent<MeshFilter>(out var bmf) ? bmf.sharedMesh : null);
+                        if (bm != null && batchSudahDihitung.Add(bm))
+                            _triTotal += SegitigaRenderer(rend, cacheSegitiga);
+                    }
+                    else
+                    {
+                        _triTotal += SegitigaRenderer(rend, cacheSegitiga);
+                    }
+                }
 
                 float radiusAsli = gabungan.extents.magnitude;
                 byte kelas = radiusAsli <= batasRadiusKecil ? (byte)0
@@ -324,15 +454,16 @@ public class OptimasiParkirCulling : MonoBehaviour
                     transform = child,
                     renderers = rends,
                     shadowAsli = shadowAsli,
-                    lights = lights,
-                    lodGroup = lg,
+                    lights = lampuAnak.Count == 0 ? null : lampuAnak.ToArray(),
+                    renderOffAsli = renderOffAsli,
+                    tampil = true,
                     offsetPusatLokal = child.InverseTransformPoint(gabungan.center),
                     radius = radiusAsli + marginBayangan,
                     kelasUkuran = kelas,
-                    bandTerakhir = 4,
+                    bandTerakhir = 0,
                     terlihatFrustum = false,
                     status = 0,
-                    lampuNyala = false
+                    lampuNyala = true
                 };
 
                 int idx = tempObjek.Count;
@@ -343,6 +474,8 @@ public class OptimasiParkirCulling : MonoBehaviour
             }
         }
 
+        _grupLod = tempLod.ToArray();
+        if (!_lodMenyala) GantiLOD(false);
         _objek = tempObjek.ToArray();
         _indeksDinamis = tempDinamis.ToArray();
         _daftarMaterial = tempMat.ToArray();
@@ -358,6 +491,9 @@ public class OptimasiParkirCulling : MonoBehaviour
             Vector3 pusatDunia = obj.transform.TransformPoint(obj.offsetPusatLokal);
             _spheres[i] = new BoundingSphere(pusatDunia, obj.radius);
         }
+
+        if (adaStaticBatch && _triAsetEditMode > 0)
+            _triTotal = _triAsetEditMode;
     }
 
     void InisialisasiCullingGroup()
@@ -410,7 +546,7 @@ public class OptimasiParkirCulling : MonoBehaviour
                     shadowDistance = Mathf.Min(_origShadowDistance, 110f),
                     shadowCascades = Mathf.Min(_origShadowCascades, 2),
                     shadowResolution = _origShadowResolution,
-                    pixelLightCount = Mathf.Min(_origPixelLightCount, 4),
+                    pixelLightCount = Mathf.Min(_origPixelLightCount, 6),
                     lodBias = 1.0f,
                     softParticles = _origSoftParticles,
                     realtimeReflectionProbes = _origRealtimeReflectionProbes
@@ -436,6 +572,26 @@ public class OptimasiParkirCulling : MonoBehaviour
                     realtimeReflectionProbes = false
                 };
 
+            case PresetOptimasi.UltraPerformance:
+                return new KonfigurasiPreset
+                {
+                    aktifkanCulling = true,
+                    aktifkanInstancing = true,
+                    jarakLampu = 15f,
+                    jarakDetailKecil = 18f,
+                    jarakSedang = 40f,
+                    jarakGedung = 85f,
+                    farClipKamera = Mathf.Min(_origFarClip, 100f),
+                    batasKelasShadow = 2,
+                    shadowDistance = 0f,
+                    shadowCascades = 0,
+                    shadowResolution = ShadowResolution.Low,
+                    pixelLightCount = 1,
+                    lodBias = 0.35f,
+                    softParticles = false,
+                    realtimeReflectionProbes = false
+                };
+
             case PresetOptimasi.Balanced:
             default:
                 return new KonfigurasiPreset
@@ -451,7 +607,7 @@ public class OptimasiParkirCulling : MonoBehaviour
                     shadowDistance = 65f,
                     shadowCascades = 2,
                     shadowResolution = ShadowResolution.Medium,
-                    pixelLightCount = 2,
+                    pixelLightCount = 3,
                     lodBias = 0.85f,
                     softParticles = false,
                     realtimeReflectionProbes = false
@@ -463,23 +619,33 @@ public class OptimasiParkirCulling : MonoBehaviour
     public void TerapkanPreset(PresetOptimasi preset)
     {
         presetAktif = preset;
+        if (!_snapshotTersimpan) return;
+
+        bool instancingSebelumnya = _konfigAktif.aktifkanInstancing;
+        bool cullingSebelumnya = _konfigAktif.aktifkanCulling;
         _presetTerpasang = preset;
+        _cullLampuTerpasang = cullLampuJuga;
         _konfigAktif = AmbilKonfigurasi(preset);
 
-        // 1. Terapkan setting kamera & QualitySettings
-        if (kameraUtama != null)
-            kameraUtama.farClipPlane = _konfigAktif.farClipKamera;
+        // Kendali anggaran mengikuti preset Performance dan UltraPerformance.
+        _anggaranAktif = kendalikanSegitiga
+            && (preset == PresetOptimasi.Performance || preset == PresetOptimasi.UltraPerformance)
+            && batasSegitigaFrame > 0;
+        _tingkatAnggaran = 0;
+        _puncakSegitiga = 0;
+        _pernahMemangkas = false;
+        _posisiFrameLalu = kameraUtama.transform.position;
+        _arahFrameLalu = kameraUtama.transform.forward;
+        _awalBebanRendah = Time.unscaledTime;
+        TerapkanBatasRender();
 
-        QualitySettings.shadowDistance = _konfigAktif.shadowDistance;
-        QualitySettings.shadowCascades = _konfigAktif.shadowCascades;
         QualitySettings.shadowResolution = _konfigAktif.shadowResolution;
-        QualitySettings.pixelLightCount = _konfigAktif.pixelLightCount;
         QualitySettings.lodBias = _konfigAktif.lodBias;
         QualitySettings.softParticles = _konfigAktif.softParticles;
         QualitySettings.realtimeReflectionProbes = _konfigAktif.realtimeReflectionProbes;
 
         // 2. GPU Instancing (tanpa mengubah warna atau shader material)
-        if (_daftarMaterial != null)
+        if (instancingSebelumnya != _konfigAktif.aktifkanInstancing)
         {
             bool pakaiInstancing = _konfigAktif.aktifkanInstancing;
             for (int i = 0; i < _daftarMaterial.Length; i++)
@@ -490,15 +656,20 @@ public class OptimasiParkirCulling : MonoBehaviour
             }
         }
 
-        // 3. Perbarui 4 zona jarak di CullingGroup
+        // Off juga menghentikan evaluasi sphere dan occlusion culling kamera agar baseline murni.
+        if (kameraUtama != null)
+            kameraUtama.useOcclusionCulling = _konfigAktif.aktifkanCulling;
+
         if (_cullingGroup != null)
         {
-            _bandJarak[0] = _konfigAktif.jarakLampu;
-            _bandJarak[1] = _konfigAktif.jarakDetailKecil;
-            _bandJarak[2] = _konfigAktif.jarakSedang;
-            _bandJarak[3] = _konfigAktif.jarakGedung;
-            _cullingGroup.SetBoundingDistances(_bandJarak);
+            _cullingGroup.enabled = _konfigAktif.aktifkanCulling;
+            if (!_konfigAktif.aktifkanCulling) _cullingGroupSiap = false;
         }
+
+        bool pakaiCullingGroupLangsung = _cullingGroup != null && _konfigAktif.aktifkanCulling && cullingSebelumnya && _cullingGroupSiap;
+        Vector3 posKamera = kameraUtama.transform.position;
+        if (_konfigAktif.aktifkanCulling && !pakaiCullingGroupLangsung)
+            GeometryUtility.CalculateFrustumPlanes(kameraUtama, _frustumPlanes);
 
         // 4. Evaluasi ulang status render, bayangan, dan lampu seluruh objek
         _jmlDirender = 0;
@@ -509,10 +680,19 @@ public class OptimasiParkirCulling : MonoBehaviour
         for (int i = 0; i < _total; i++)
         {
             ref DataObjek obj = ref _objek[i];
-            if (_cullingGroup != null)
+            if (_konfigAktif.aktifkanCulling)
             {
-                obj.terlihatFrustum = _cullingGroup.IsVisible(i);
-                obj.bandTerakhir = (byte)_cullingGroup.GetDistance(i);
+                if (pakaiCullingGroupLangsung)
+                {
+                    obj.terlihatFrustum = _cullingGroup.IsVisible(i);
+                    obj.bandTerakhir = (byte)_cullingGroup.GetDistance(i);
+                }
+                else
+                {
+                    BoundingSphere s = _spheres[i];
+                    obj.terlihatFrustum = SphereDalamFrustum(_frustumPlanes, s.position, s.radius);
+                    obj.bandTerakhir = HitungBandJarak(Vector3.Distance(posKamera, s.position), _bandJarak);
+                }
             }
 
             byte statusBaru = HitungStatusObjek(obj.terlihatFrustum, obj.bandTerakhir, obj.kelasUkuran);
@@ -522,47 +702,106 @@ public class OptimasiParkirCulling : MonoBehaviour
             else _jmlLuarJarak++;
 
             bool tampil = !_konfigAktif.aktifkanCulling || statusBaru == 1;
-            SetRenderObjek(in obj, tampil);
+            SetRenderObjek(ref obj, tampil);
 
             bool matikanShadow = _konfigAktif.aktifkanCulling && obj.kelasUkuran < _konfigAktif.batasKelasShadow;
-            if (matikanShadow)
-            {
-                MatikanShadowObjek(in obj);
-                _jmlShadowDipangkas++;
-            }
-            else
-            {
-                PulihkanShadowObjek(in obj);
-            }
+            SetShadowObjek(ref obj, matikanShadow);
+            if (matikanShadow) _jmlShadowDipangkas++;
 
-            bool lampuSeharusnyaNyala = (statusBaru == 1) && (obj.bandTerakhir == 0);
-            obj.lampuNyala = lampuSeharusnyaNyala;
-            if (cullLampuJuga)
-                SetLampuObjek(in obj, !_konfigAktif.aktifkanCulling || lampuSeharusnyaNyala);
+            SetLampuObjek(ref obj, !cullLampuJuga || !_konfigAktif.aktifkanCulling
+                || (statusBaru == 1 && obj.bandTerakhir == 0));
         }
 
         _prevHudPreset = (PresetOptimasi)(-1);
     }
 
-    /// <summary>Memutar preset berikutnya: Off -> Quality -> Balanced -> Performance -> Off.</summary>
+    void TerapkanBatasRender()
+    {
+        // Kurangi jarak secara bertahap dan jaga bayangan serta pixel light tetap wajar.
+        float skala = 1f - 0.10f * _tingkatAnggaran;
+        kameraUtama.farClipPlane = Mathf.Max(kameraUtama.nearClipPlane + 0.01f, _konfigAktif.farClipKamera * skala);
+        QualitySettings.shadowDistance = Mathf.Max(Mathf.Min(_konfigAktif.shadowDistance, 25f), _konfigAktif.shadowDistance * skala);
+        QualitySettings.shadowCascades = _tingkatAnggaran >= 3 ? 0 : _konfigAktif.shadowCascades;
+        QualitySettings.pixelLightCount = _tingkatAnggaran >= 3
+            ? Mathf.Min(1, _konfigAktif.pixelLightCount)
+            : _tingkatAnggaran >= 2
+                ? Mathf.Min(2, _konfigAktif.pixelLightCount)
+                : _konfigAktif.pixelLightCount;
+        if (_cullingGroup != null && _konfigAktif.aktifkanCulling)
+        {
+            _bandJarak[0] = _konfigAktif.jarakLampu * skala;
+            _bandJarak[1] = _konfigAktif.jarakDetailKecil * skala;
+            _bandJarak[2] = _konfigAktif.jarakSedang * skala;
+            _bandJarak[3] = _konfigAktif.jarakGedung * skala;
+            _cullingGroup.SetBoundingDistances(_bandJarak);
+        }
+        // Biarkan kamera menggambar dengan batas baru sebelum memakai sampel berikutnya.
+        _frameEvaluasi = Time.frameCount + 3;
+    }
+
+    void EvaluasiAnggaran()
+    {
+        if (!_anggaranAktif || _triDigambar <= 0 || Time.frameCount < _frameEvaluasi) return;
+        float waktu = Time.unscaledTime;
+        Transform kamera = kameraUtama.transform;
+        if (_triDigambar >= batasSegitigaFrame * 0.85f)
+        {
+            _awalBebanRendah = waktu;
+            if (_tingkatAnggaran == TingkatMaks) return;
+            _posisiPangkas = kamera.position;
+            _rotasiPangkas = kamera.rotation;
+            _pernahMemangkas = true;
+            _tingkatAnggaran++;
+            TerapkanBatasRender();
+        }
+        else if (_triDigambar > batasSegitigaFrame * 0.55f)
+        {
+            _awalBebanRendah = waktu;
+        }
+        else if (_tingkatAnggaran > 0 && waktu - _awalBebanRendah >= 5f)
+        {
+            // Hindari bolak-balik mengganti detail ketika kamera masih melihat area mahal yang sama.
+            if (_pernahMemangkas && (kamera.position - _posisiPangkas).sqrMagnitude < 25f
+                && Quaternion.Angle(kamera.rotation, _rotasiPangkas) < 25f) return;
+            _awalBebanRendah = waktu;
+            _tingkatAnggaran--;
+            TerapkanBatasRender();
+        }
+    }
+
+    /// <summary>Memutar preset berikutnya: Off -> Quality -> Balanced -> Performance -> UltraPerformance -> Off.</summary>
     public void GantiPresetBerikutnya()
     {
-        int next = ((int)presetAktif + 1) % 4;
+        int next = ((int)presetAktif + 1) % 5;
         TerapkanPreset((PresetOptimasi)next);
     }
 
     static byte HitungStatusObjek(bool visible, byte band, byte kelasUkuran)
     {
-        if (!visible)
-            return 0;
+        if (band > kelasUkuran + 1) return 2;
 
         // Band 0..1 = semua tampil; Band 2 = sedang & gedung; Band 3 = hanya gedung; Band 4 = semua terlalu jauh
-        byte batasBand = (byte)(kelasUkuran + 1);
-        return band > batasBand ? (byte)2 : (byte)1;
+        return visible ? (byte)1 : (byte)0;
+    }
+
+    static bool SphereDalamFrustum(Plane[] planes, Vector3 pusat, float radius)
+    {
+        for (int p = 0; p < 6; p++)
+            if (planes[p].GetDistanceToPoint(pusat) + radius < 0f)
+                return false;
+        return true;
+    }
+
+    static byte HitungBandJarak(float jarak, float[] bandJarak)
+    {
+        for (byte b = 0; b < 4; b++)
+            if (jarak <= bandJarak[b]) return b;
+        return 4;
     }
 
     void SaatStatusCullingBerubah(CullingGroupEvent evt)
     {
+        _cullingGroupSiap = true;
         int i = evt.index;
         ref DataObjek obj = ref _objek[i];
         obj.terlihatFrustum = evt.isVisible;
@@ -584,44 +823,61 @@ public class OptimasiParkirCulling : MonoBehaviour
             else _jmlLuarJarak++;
 
             if (_konfigAktif.aktifkanCulling)
-                SetRenderObjek(in obj, statusBaru == 1);
+                SetRenderObjek(ref obj, statusBaru == 1);
         }
 
-        if (cullLampuJuga && obj.lampuNyala != lampuSeharusnyaNyala)
-        {
-            obj.lampuNyala = lampuSeharusnyaNyala;
-            if (_konfigAktif.aktifkanCulling)
-                SetLampuObjek(in obj, lampuSeharusnyaNyala);
-        }
+        if (cullLampuJuga && _konfigAktif.aktifkanCulling)
+            SetLampuObjek(ref obj, lampuSeharusnyaNyala);
     }
 
     void Update()
     {
         BacaKendali();
+        bool anggaranDiminta = kendalikanSegitiga
+            && (presetAktif == PresetOptimasi.Performance || presetAktif == PresetOptimasi.UltraPerformance)
+            && batasSegitigaFrame > 0;
+        if (presetAktif != _presetTerpasang || cullLampuJuga != _cullLampuTerpasang || anggaranDiminta != _anggaranAktif)
+            TerapkanPreset(presetAktif);
 
-        int jmlDinamis = _indeksDinamis.Length;
-        for (int k = 0; k < jmlDinamis; k++)
+        if (_konfigAktif.aktifkanCulling)
         {
-            int idx = _indeksDinamis[k];
-            ref DataObjek obj = ref _objek[idx];
-            if (obj.transform != null)
-                _spheres[idx].position = obj.transform.TransformPoint(obj.offsetPusatLokal);
+            foreach (int idx in _indeksDinamis)
+            {
+                ref DataObjek obj = ref _objek[idx];
+                if (obj.transform != null)
+                    _spheres[idx].position = obj.transform.TransformPoint(obj.offsetPusatLokal);
+            }
         }
 
         float dtMs = Time.unscaledDeltaTime * 1000f;
         _msRerata += (dtMs - _msRerata) * 0.08f;
 
+        PerbaruiSegitigaDigambar();
+        _puncakSegitiga = Mathf.Max(_puncakSegitiga, _triDigambar);
+        EvaluasiAnggaran();
+
         if (Time.unscaledTime >= _waktuRefreshHudBerikutnya)
         {
             _waktuRefreshHudBerikutnya = Time.unscaledTime + intervalRefreshHud;
-            PerbaruiSegitigaDigambar();
-            if (tampilkanPanel)
-                CekPembaruanHud(true);
+            if (tampilkanPanel && !XRSettings.isDeviceActive)
+                PerbaruiHud();
         }
-        else if (tampilkanPanel)
+    }
+
+    void LateUpdate()
+    {
+        if (!_anggaranAktif || kameraUtama == null) return;
+        Transform kamera = kameraUtama.transform;
+        Vector3 posisi = kamera.position;
+        Vector3 arah = kamera.forward;
+        // Tunggu sampel frame baru setelah teleport atau berbalik cepat tanpa memaksa turun preset.
+        if ((posisi - _posisiFrameLalu).sqrMagnitude >= 100f
+            || Vector3.Dot(arah, _arahFrameLalu) < 0.75f)
         {
-            CekPembaruanHud(false);
+            _frameEvaluasi = Time.frameCount + 3;
         }
+        _posisiFrameLalu = posisi;
+        _arahFrameLalu = arah;
     }
 
     void BacaKendali()
@@ -638,57 +894,41 @@ public class OptimasiParkirCulling : MonoBehaviour
     public void GantiLOD(bool nyala)
     {
         _lodMenyala = nyala;
-        int mode = nyala ? -1 : 0;
-        for (int i = 0; i < _total; i++)
+        if (_grupLod == null || !_snapshotTersimpan) return;
+        foreach (LODGroup grup in _grupLod)
+            if (grup != null) grup.ForceLOD(nyala ? -1 : 0);
+    }
+
+    static void SetRenderObjek(ref DataObjek obj, bool tampil)
+    {
+        if (obj.tampil == tampil) return;
+        obj.tampil = tampil;
+        for (int r = 0; r < obj.renderers.Length; r++)
         {
-            LODGroup lg = _objek[i].lodGroup;
-            if (lg == null) continue;
-            lg.enabled = true;
-            lg.ForceLOD(mode);
+            Renderer rend = obj.renderers[r];
+            if (rend != null && (obj.renderOffAsli == null || !obj.renderOffAsli[r]))
+                rend.forceRenderingOff = !tampil;
         }
     }
 
-    static void SetRenderObjek(in DataObjek obj, bool tampil)
+    static void SetShadowObjek(ref DataObjek obj, bool pangkas)
     {
-        bool off = !tampil;
-        Renderer[] rends = obj.renderers;
-        for (int r = 0; r < rends.Length; r++)
+        if (obj.shadowDipangkas == pangkas) return;
+        obj.shadowDipangkas = pangkas;
+        for (int r = 0; r < obj.renderers.Length; r++)
         {
-            if (rends[r] != null)
-                rends[r].forceRenderingOff = off;
+            Renderer rend = obj.renderers[r];
+            if (rend != null && obj.shadowAsli[r] != ShadowCastingMode.Off)
+                rend.shadowCastingMode = pangkas ? ShadowCastingMode.Off : obj.shadowAsli[r];
         }
     }
 
-    static void MatikanShadowObjek(in DataObjek obj)
+    static void SetLampuObjek(ref DataObjek obj, bool nyala)
     {
-        Renderer[] rends = obj.renderers;
-        for (int r = 0; r < rends.Length; r++)
-        {
-            if (rends[r] != null)
-                rends[r].shadowCastingMode = ShadowCastingMode.Off;
-        }
-    }
-
-    static void PulihkanShadowObjek(in DataObjek obj)
-    {
-        Renderer[] rends = obj.renderers;
-        ShadowCastingMode[] asli = obj.shadowAsli;
-        for (int r = 0; r < rends.Length; r++)
-        {
-            if (rends[r] != null)
-                rends[r].shadowCastingMode = asli[r];
-        }
-    }
-
-    static void SetLampuObjek(in DataObjek obj, bool nyala)
-    {
-        Light[] lights = obj.lights;
-        if (lights == null) return;
-        for (int l = 0; l < lights.Length; l++)
-        {
-            if (lights[l] != null)
-                lights[l].enabled = nyala;
-        }
+        if (obj.lights == null || obj.lampuNyala == nyala) return;
+        obj.lampuNyala = nyala;
+        foreach (Light lampu in obj.lights)
+            if (lampu != null) lampu.enabled = nyala;
     }
 
     void PerbaruiSegitigaDigambar()
@@ -696,59 +936,45 @@ public class OptimasiParkirCulling : MonoBehaviour
 #if UNITY_EDITOR
         _triDigambar = UnityEditor.UnityStats.triangles;
 #else
-        _triDigambar = (_triRecorder.Valid && _triRecorder.LastValue > 0)
+        _triDigambar = (_triRecorder.Valid && _triRecorder.Count > 0)
             ? (int)_triRecorder.LastValue
-            : _triTotal;
+            : -1;
 #endif
     }
 
-    static int HitungSegitigaObjek(Renderer[] semuaRenderer, LODGroup lg)
-    {
-        int total = 0;
-        if (lg != null)
-        {
-            LOD[] tingkat = lg.GetLODs();
-            if (tingkat.Length > 0 && tingkat[0].renderers != null)
-            {
-                Renderer[] lod0 = tingkat[0].renderers;
-                for (int i = 0; i < lod0.Length; i++)
-                    if (lod0[i] != null) total += SegitigaRenderer(lod0[i]);
-                return total;
-            }
-        }
-
-        for (int i = 0; i < semuaRenderer.Length; i++)
-            if (semuaRenderer[i] != null) total += SegitigaRenderer(semuaRenderer[i]);
-
-        return total;
-    }
-
-    static int SegitigaRenderer(Renderer r)
+    static int SegitigaRenderer(Renderer r, Dictionary<Mesh, int> cache)
     {
         Mesh m = null;
         if (r is SkinnedMeshRenderer smr) m = smr.sharedMesh;
         else if (r.TryGetComponent<MeshFilter>(out var mf)) m = mf.sharedMesh;
         if (m == null) return 0;
+        if (cache.TryGetValue(m, out int jumlah)) return jumlah;
 
         int total = 0;
         for (int i = 0; i < m.subMeshCount; i++)
-            total += (int)(m.GetIndexCount(i) / 3);
+            if (m.GetTopology(i) == MeshTopology.Triangles)
+                total += (int)(m.GetIndexCount(i) / 3);
+        cache.Add(m, total);
         return total;
     }
 
     void CetakCSV()
     {
+        PerbaruiSegitigaDigambar();
         _sb.Clear();
         _sb.AppendLine("# hasil pengukuran OptimasiParkirCulling");
         _sb.AppendLine("keterangan;nilai");
         _sb.Append("preset;").AppendLine(presetAktif.ToString());
         _sb.Append("total objek terpantau;").AppendLine(_total.ToString());
-        _sb.Append("dirender di layar;").AppendLine(JumlahDirender.ToString());
-        _sb.Append("di-cull luar kamera/occlusion;").AppendLine(JumlahLuarKamera.ToString());
+        _sb.Append("lolos culling skrip;").AppendLine(JumlahDirender.ToString());
+        _sb.Append("di-cull visibilitas kamera;").AppendLine(JumlahLuarKamera.ToString());
         _sb.Append("di-cull jarak jauh;").AppendLine(JumlahLuarJarak.ToString());
         _sb.Append("shadow dipangkas;").AppendLine(JumlahShadowDipangkas.ToString());
         _sb.Append("segitiga penuh;").AppendLine(_triTotal.ToString());
-        _sb.Append("segitiga digambar;").AppendLine(_triDigambar.ToString());
+        _sb.Append("segitiga digambar;").AppendLine(_triDigambar >= 0 ? _triDigambar.ToString() : "N/A");
+        _sb.Append("batas segitiga frame;").AppendLine(batasSegitigaFrame.ToString());
+        _sb.Append("puncak segitiga preset;").AppendLine(_puncakSegitiga > 0 ? _puncakSegitiga.ToString() : "N/A");
+        _sb.Append("tingkat kendali anggaran;").AppendLine(_anggaranAktif ? _tingkatAnggaran.ToString() : "Off");
         _sb.Append("waktu bingkai ms;").AppendFormat("{0:F2}", _msRerata).AppendLine();
         Debug.Log(_sb.ToString());
     }
@@ -761,11 +987,12 @@ public class OptimasiParkirCulling : MonoBehaviour
             case PresetOptimasi.Quality: return "#64b5f6";
             case PresetOptimasi.Balanced: return "#00d1b2";
             case PresetOptimasi.Performance: return "#f0a821";
+            case PresetOptimasi.UltraPerformance: return "#e74c3c";
             default: return "#ffffff";
         }
     }
 
-    void CekPembaruanHud(bool paksaKanan)
+    void PerbaruiHud()
     {
         int dirender = JumlahDirender;
         int luarKamera = JumlahLuarKamera;
@@ -776,11 +1003,6 @@ public class OptimasiParkirCulling : MonoBehaviour
             || luarKamera != _prevLuarKamera
             || luarJarak != _prevLuarJarak
             || shadowPangkas != _prevShadowPangkas
-            || presetAktif != _prevHudPreset;
-
-        bool kananBerubah = paksaKanan
-            || _triDigambar != _prevTriDigambar
-            || _lodMenyala != _prevLodMenyala
             || presetAktif != _prevHudPreset;
 
         if (kiriBerubah)
@@ -795,35 +1017,41 @@ public class OptimasiParkirCulling : MonoBehaviour
             _sb.Clear();
             _sb.Append("<b>VISIBILITAS KAMPUS</b>\n\n");
             _sb.Append("total objek terpantau      ").Append(_total).Append('\n');
-            _sb.Append("dirender (di layar)        <b>").Append(dirender).Append("</b>\n");
-            _sb.Append("dibuang luar kamera/tembok <color=#00d1b2>").Append(luarKamera).Append("</color>\n");
+            _sb.Append("lolos culling skrip        <b>").Append(dirender).Append("</b>\n");
+            _sb.Append("di luar visibilitas kamera <color=#00d1b2>").Append(luarKamera).Append("</color>\n");
             _sb.Append("dibuang jarak jauh         <color=#9b8cf0>").Append(luarJarak).Append("</color>\n");
             _sb.Append("shadow detail dipangkas    <color=#f0a821>").Append(shadowPangkas).Append("</color>\n");
             _sb.Append("<b>tidak dirender             ").AppendFormat("{0:F0}%</b>", persenHemat);
             _kontenKiri.text = _sb.ToString();
         }
 
-        if (kananBerubah)
+        _prevHudPreset = presetAktif;
+        float fps = _msRerata > 0.01f ? 1000f / _msRerata : 0f;
+        string warnaFps = fps >= 60f ? "#00d1b2" : fps >= 30f ? "#f0a821" : "#ff6b6b";
+
+        _sb.Clear();
+        _sb.Append("<b>PERFORMA</b>\n\n");
+        _sb.Append("Preset   <b><color=").Append(WarnaPreset(presetAktif)).Append('>')
+            .Append(presetAktif.ToString().ToUpperInvariant()).Append("</color></b> <i>(F3)</i>\n");
+        _sb.AppendFormat("segitiga aset     {0:N0}\n", _triTotal);
+        if (_triDigambar >= 0)
         {
-            _prevTriDigambar = _triDigambar;
-            _prevLodMenyala = _lodMenyala;
-            _prevHudPreset = presetAktif;
-
-            float fps = _msRerata > 0.01f ? 1000f / _msRerata : 0f;
-            string warnaFps = fps >= 60f ? "#00d1b2" : fps >= 30f ? "#f0a821" : "#ff6b6b";
-
-            _sb.Clear();
-            _sb.Append("<b>PERFORMA</b>\n\n");
-            _sb.Append("Preset   <b><color=").Append(WarnaPreset(presetAktif)).Append('>')
-                .Append(presetAktif.ToString().ToUpperInvariant()).Append("</color></b> <i>(F3)</i>\n");
-            _sb.AppendFormat("segitiga penuh    {0:N0}\n", _triTotal);
-            _sb.AppendFormat("segitiga digambar <b>{0:N0}</b>\n\n", _triDigambar);
-            _sb.Append("Instancing ").Append(_konfigAktif.aktifkanInstancing ? "<color=#00d1b2>AKTIF</color>" : "MATI")
-                .Append(" · Shadow ").AppendFormat("{0:0}m\n", _konfigAktif.shadowDistance);
-            _sb.Append("LOD      <color=#f0a821>").Append(_lodMenyala ? "MENYALA" : "LOD 0").Append("</color> <i>(L)</i> · ").Append(_jumlahLod).Append('\n');
-            _sb.AppendFormat("frame    {0:F1} ms · <color={1}>{2:F0} FPS</color>", _msRerata, warnaFps, fps);
-            _kontenKanan.text = _sb.ToString();
+            string warna = _triDigambar > batasSegitigaFrame ? "#ff6b6b" : "#00d1b2";
+            _sb.AppendFormat("segitiga frame    <color={0}><b>{1:N0}</b></color> / {2:N0}\n", warna, _triDigambar, batasSegitigaFrame);
+            _sb.AppendFormat("puncak preset     {0:N0}\n", _puncakSegitiga);
         }
+        else
+            _sb.AppendLine("segitiga frame    N/A");
+        _sb.Append("kendali anggaran  ");
+        if (_anggaranAktif) _sb.Append(_tingkatAnggaran).Append('/').Append(TingkatMaks);
+        else _sb.Append("OFF");
+        _sb.Append('\n');
+        _sb.Append("Instancing ").Append(_konfigAktif.aktifkanInstancing ? "<color=#00d1b2>AKTIF</color>" : "MATI")
+            .Append(" · Shadow ").AppendFormat("{0:0}m\n", QualitySettings.shadowDistance);
+        _sb.Append("LOD      <color=#f0a821>").Append(_grupLod.Length == 0 ? "TIDAK ADA" : _lodMenyala ? "MENYALA" : "LOD 0").Append("</color> <i>(L)</i> · ").Append(_grupLod.Length).Append('\n');
+        _sb.AppendFormat("frame    {0:F1} ms · <color={1}>{2:F0} FPS</color>", _msRerata, warnaFps, fps);
+        _kontenKanan.text = _sb.ToString();
+        _layoutHudBerubah = true;
     }
 
     void OnGUI()
@@ -855,6 +1083,7 @@ public class OptimasiParkirCulling : MonoBehaviour
 
         if (_lebarLayar != Screen.width)
         {
+            _layoutHudBerubah = true;
             _lebarLayar = Screen.width;
             float maxLebar = Mathf.Max(200f, (_lebarLayar - 30f) * 0.5f);
             _rectKiri.width = Mathf.Min(290f, maxLebar);
@@ -863,10 +1092,14 @@ public class OptimasiParkirCulling : MonoBehaviour
             _rectKontrol.width = Mathf.Max(200f, _lebarLayar - 28f);
         }
 
-        _rectKiri.height = _stBox.CalcHeight(_kontenKiri, _rectKiri.width);
-        _rectKanan.height = _stBox.CalcHeight(_kontenKanan, _rectKanan.width);
-        _rectKontrol.y = 10f + Mathf.Max(_rectKiri.height, _rectKanan.height) + 4f;
-        _rectKontrol.height = _stLabelKecil.CalcHeight(_kontenKontrol, _rectKontrol.width);
+        if (_layoutHudBerubah)
+        {
+            _layoutHudBerubah = false;
+            _rectKiri.height = _stBox.CalcHeight(_kontenKiri, _rectKiri.width);
+            _rectKanan.height = _stBox.CalcHeight(_kontenKanan, _rectKanan.width);
+            _rectKontrol.y = 10f + Mathf.Max(_rectKiri.height, _rectKanan.height) + 4f;
+            _rectKontrol.height = _stLabelKecil.CalcHeight(_kontenKontrol, _rectKontrol.width);
+        }
 
         GUI.Box(_rectKiri, _kontenKiri, _stBox);
         GUI.Box(_rectKanan, _kontenKanan, _stBox);
