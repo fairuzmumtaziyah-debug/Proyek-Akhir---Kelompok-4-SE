@@ -78777,27 +78777,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 369491289}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &370010261 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: -271830108222534637, guid: f2b1623659398a54c90b2210474c133f, type: 3}
-  m_PrefabInstance: {fileID: 2103480858}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &370010265
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 370010261}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
-  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
-  fadeSpeed: 12
-  pulseSpeed: 8
-  pulseDepth: 0.35
 --- !u!1 &370162838 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8620530756698805296, guid: e46e15ef54604ca4b89a43895074fe3a, type: 3}
@@ -437279,9 +437258,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3741526152759852444, guid: f2b1623659398a54c90b2210474c133f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 909368802}
-    - targetCorrespondingSourceObject: {fileID: -271830108222534637, guid: f2b1623659398a54c90b2210474c133f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 370010265}
     - targetCorrespondingSourceObject: {fileID: -2117036464425242934, guid: f2b1623659398a54c90b2210474c133f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1424636780}
