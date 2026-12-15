@@ -2560,6 +2560,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 148018886}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1892450551}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 425536879}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1307443535}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &10641605 stripped
 Transform:
@@ -2641,7 +2650,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8206179265868399645, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 45834222}
+    - targetCorrespondingSourceObject: {fileID: 3636550148083881116, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 96799091}
   m_SourcePrefab: {fileID: 100100000, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
 --- !u!4 &11296214 stripped
 Transform:
@@ -3863,6 +3878,7 @@ GameObject:
   - component: {fileID: 17168466}
   - component: {fileID: 17168468}
   - component: {fileID: 17168467}
+  - component: {fileID: 17168469}
   m_Layer: 0
   m_Name: Garis_Tutup_Mobil_Timur_Selatan
   m_TagString: Untagged
@@ -3942,6 +3958,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 17168465}
   m_Mesh: {fileID: 4300000, guid: 5de3ac0bb37a84a4b88125646be778d0, type: 2}
+--- !u!114 &17168469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17168465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &17314787 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2696587987991491499, guid: e09fed4a3a261a541b8b074b7d7293a8, type: 3}
@@ -7394,6 +7426,11 @@ LODGroup:
     - renderer: {fileID: 33833508}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &34296361 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 354924774}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &34382280
 GameObject:
   m_ObjectHideFlags: 0
@@ -9876,6 +9913,27 @@ LODGroup:
     - renderer: {fileID: 45312155}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &45834218 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8206179265868399645, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+  m_PrefabInstance: {fileID: 11296213}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &45834222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 45834218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &46022798
 GameObject:
   m_ObjectHideFlags: 0
@@ -11480,6 +11538,11 @@ PrefabInstance:
       addedObject: {fileID: 1313968535}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b2c3d4e5f6a748889900aabbccdd0008, type: 3}
+--- !u!1 &52930523 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 10641604}
+  m_PrefabAsset: {fileID: 0}
 --- !u!23 &52995550 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4780553419972735319, guid: 768507169820cd345bbdd55454a5fd65, type: 3}
@@ -12425,6 +12488,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 345930087}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1431270975}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1268707127}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1159573873}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &60621513 stripped
 Transform:
@@ -19909,6 +19981,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 443903829}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 650255642}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 873313558}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1119956332}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &91028623 stripped
 Transform:
@@ -21037,6 +21118,27 @@ Transform:
   - {fileID: 1181000089}
   m_Father: {fileID: 1070521358}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &96799087 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3636550148083881116, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+  m_PrefabInstance: {fileID: 11296213}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &96799091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 96799087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &97032654
 GameObject:
   m_ObjectHideFlags: 0
@@ -24342,6 +24444,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 116356248}
   m_Mesh: {fileID: 5879567948746508339, guid: 0a17e3cd306c6544e8b8d632d0ab9d04, type: 3}
+--- !u!1 &116541267 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 727019468}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &116745047
 GameObject:
   m_ObjectHideFlags: 0
@@ -27660,7 +27767,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8206179265868399645, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2054041333}
+    - targetCorrespondingSourceObject: {fileID: 3636550148083881116, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 582922132}
   m_SourcePrefab: {fileID: 100100000, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
 --- !u!4 &131333981 stripped
 Transform:
@@ -34927,6 +35040,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 161555309}
   m_Mesh: {fileID: -6404207562559635547, guid: 20aa73fd5d30d5641b7683ed6ddeda4f, type: 2}
+--- !u!1 &162171906 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 279651730}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &162246388 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8062200617752912698, guid: c80f78dee85dc6a4f81ee5332ad2b337, type: 3}
@@ -35206,6 +35324,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3805630665197092954, guid: b2c3d4e5f6a748889900aabbccdd0010, type: 3}
+--- !u!1 &163783146 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1394789239}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &163817491
 GameObject:
   m_ObjectHideFlags: 0
@@ -38583,6 +38706,11 @@ LODGroup:
     - renderer: {fileID: 176745759}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &177067868 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1932117456}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &177490517
 GameObject:
   m_ObjectHideFlags: 0
@@ -42409,6 +42537,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 8480971323968445654, guid: b2c3d4e5f6a748889900aabbccdd0007, type: 3}
+--- !u!1 &185294228 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 10641604}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &185464030
 GameObject:
   m_ObjectHideFlags: 0
@@ -48605,6 +48738,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1752188845609574202, guid: 0a17e3cd306c6544e8b8d632d0ab9d04, type: 3}
+--- !u!1 &215880621 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 91028622}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &215883238
 GameObject:
   m_ObjectHideFlags: 0
@@ -50015,6 +50153,27 @@ LODGroup:
     - renderer: {fileID: 221989466}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &222047278 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8206179265868399645, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+  m_PrefabInstance: {fileID: 1132416395}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &222047282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 222047278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &222545010 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8684413180950595792, guid: a13421c4142b2fb448e01db2f5481cb3, type: 3}
@@ -51397,6 +51556,27 @@ LODGroup:
     - renderer: {fileID: 228142307}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &228583374 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3636550148083881116, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+  m_PrefabInstance: {fileID: 956713822}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &228583378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 228583374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1001 &228877025
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -54607,6 +54787,11 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &245001707 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1620983601}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &245178296 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4874511648286921389, guid: 7057c1ede24608e4190a94ed7e93f751, type: 3}
@@ -60463,6 +60648,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3347218462962212756, guid: c3d4e5f6a7b84999aa00bbccdd000002, type: 3}
+--- !u!1 &278675868 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 2020408682}
+  m_PrefabAsset: {fileID: 0}
 --- !u!23 &278713987 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 2423478221024248744, guid: 768507169820cd345bbdd55454a5fd65, type: 3}
@@ -60785,6 +60975,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 279651732}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1768825115}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1257558535}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 854075357}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &279651731 stripped
 Transform:
@@ -61387,6 +61586,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 283141548}
   m_Mesh: {fileID: -1057649686869701149, guid: 290a0ab36f140ff4290515df3aad8a5a, type: 3}
+--- !u!1 &283384617 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 2020408682}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &283443362 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6170667772818920789, guid: 7057c1ede24608e4190a94ed7e93f751, type: 3}
@@ -62758,6 +62962,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 287798075}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &287953496 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3636550148083881116, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+  m_PrefabInstance: {fileID: 421991029}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &287953500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 287953496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &288403628 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a1b2c3d4e5f647889900aabbccdde004, type: 3}
@@ -75922,6 +76147,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 354924776}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1787975978}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1873682834}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1126285810}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &354924775 stripped
 Transform:
@@ -77737,6 +77971,11 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 5426762810991810415, guid: 4ddcc9ac770240ccadc87c9d8702c158, type: 3}
   m_PrefabInstance: {fileID: 1995001001}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &362560533 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1036527780}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &362682221
 GameObject:
   m_ObjectHideFlags: 0
@@ -78180,6 +78419,27 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6480160067951591733, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1932117456}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &366942075 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1000794757}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &366942078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 366942075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!23 &367833567 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6480160067951591733, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
@@ -87781,6 +88041,11 @@ LODGroup:
     - renderer: {fileID: 416616765}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &416798978 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1620983601}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &417443400 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4720907906176801415, guid: 4c1f5a45a9baf2847a0a08d1c9a74f12, type: 3}
@@ -88635,7 +88900,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8206179265868399645, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 935612198}
+    - targetCorrespondingSourceObject: {fileID: 3636550148083881116, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 287953500}
   m_SourcePrefab: {fileID: 100100000, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
 --- !u!4 &421991030 stripped
 Transform:
@@ -89132,6 +89403,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8970610169728041376, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 10641604}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &425536879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 185294228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &426312984
 GameObject:
   m_ObjectHideFlags: 0
@@ -89269,6 +89556,11 @@ LODGroup:
     - renderer: {fileID: 427212162}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &427410367 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1558806876}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &427725001
 GameObject:
   m_ObjectHideFlags: 0
@@ -89791,6 +90083,7 @@ GameObject:
   - component: {fileID: 431842831}
   - component: {fileID: 431842833}
   - component: {fileID: 431842832}
+  - component: {fileID: 431842834}
   m_Layer: 0
   m_Name: Garis_Tutup_Petak_Mobil_Selatan
   m_TagString: Untagged
@@ -89870,6 +90163,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 431842830}
   m_Mesh: {fileID: 4300000, guid: 5de3ac0bb37a84a4b88125646be778d0, type: 2}
+--- !u!114 &431842834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431842830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!23 &433424935 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 44634773312545283, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
@@ -93645,6 +93954,11 @@ LODGroup:
     - renderer: {fileID: 451245549}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &451922911 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 60621512}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &452356748
 GameObject:
   m_ObjectHideFlags: 0
@@ -96892,6 +97206,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8970610169728041376, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1558806876}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &470698740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 427410367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &471062127
 GameObject:
   m_ObjectHideFlags: 0
@@ -100264,7 +100594,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8206179265868399645, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1758494942}
+    - targetCorrespondingSourceObject: {fileID: 3636550148083881116, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1959863344}
   m_SourcePrefab: {fileID: 100100000, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
 --- !u!4 &492871243 stripped
 Transform:
@@ -100383,6 +100719,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.7094017, y: 1, z: 1.7777777}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &493050885 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1256136764}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &493087170
 GameObject:
   m_ObjectHideFlags: 0
@@ -104696,6 +105037,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.7094017, y: 1, z: 1.7777777}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &523839497 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 91028622}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &523953120
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -108127,6 +108473,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -2507928668795720599, guid: 0a17e3cd306c6544e8b8d632d0ab9d04, type: 3}
+--- !u!1 &540719096 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1036527780}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &540719099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 540719096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &541089391
 GameObject:
   m_ObjectHideFlags: 0
@@ -109849,6 +110216,11 @@ LODGroup:
     - renderer: {fileID: 1790831611}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &549013675 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1036527780}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &549242418
 GameObject:
   m_ObjectHideFlags: 0
@@ -111641,6 +112013,11 @@ LODGroup:
     - renderer: {fileID: 555674406}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &556238715 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 10641604}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &556429606
 GameObject:
   m_ObjectHideFlags: 0
@@ -112585,6 +112962,7 @@ GameObject:
   - component: {fileID: 559849954}
   - component: {fileID: 559849953}
   - component: {fileID: 559849952}
+  - component: {fileID: 559849955}
   m_Layer: 0
   m_Name: Mobil_Merah
   m_TagString: Untagged
@@ -112688,6 +113066,23 @@ Transform:
   - {fileID: 1554555624}
   m_Father: {fileID: 2124800903}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &559849955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 559849951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97810a2bfe526034e9d5ae6983fc79fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLineHaptics
+  wheels: []
+  tireMargin: 0.1
+  checkRadius: 12
+  warningAudio: {fileID: 0}
+  showWarningText: 1
 --- !u!1 &559877273 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -705197251584361480, guid: 4c1f5a45a9baf2847a0a08d1c9a74f12, type: 3}
@@ -112851,6 +113246,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.06323111, y: 0.505, z: 0.652}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &560036144 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 279651730}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &560315723 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 738611906562308957, guid: a1b2c3d4e5f647889900aabbccdde005, type: 3}
@@ -113728,6 +114128,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1134274386}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1055978157}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1951089609}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1996089978}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &565672510 stripped
 Transform:
@@ -116910,6 +117319,27 @@ LODGroup:
     - renderer: {fileID: 582688277}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &582922128 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3636550148083881116, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+  m_PrefabInstance: {fileID: 131333980}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &582922132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582922128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &583265116
 GameObject:
   m_ObjectHideFlags: 0
@@ -117431,6 +117861,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 877188742}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1902637131}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1878042556}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2114466895}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &584058331 stripped
 Transform:
@@ -119023,6 +119462,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1696718023}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1813657357}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1936363765}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 904640216}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &591995900 stripped
 Transform:
@@ -128621,6 +129069,11 @@ LODGroup:
     - renderer: {fileID: 639226983}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &639294915 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 279651730}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &639473773 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6708626949115172050, guid: 8f43d66ec1b7664458ef68e60b11076a, type: 3}
@@ -129548,6 +130001,27 @@ LODGroup:
     - renderer: {fileID: 1080107752}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &644040722 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1558806876}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &644040725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 644040722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &644712992
 GameObject:
   m_ObjectHideFlags: 0
@@ -129559,6 +130033,7 @@ GameObject:
   - component: {fileID: 644712993}
   - component: {fileID: 644712995}
   - component: {fileID: 644712994}
+  - component: {fileID: 644712996}
   m_Layer: 0
   m_Name: Garis_Tutup_Mobil_Timur_Utara
   m_TagString: Untagged
@@ -129638,6 +130113,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 644712992}
   m_Mesh: {fileID: 4300000, guid: 5de3ac0bb37a84a4b88125646be778d0, type: 2}
+--- !u!114 &644712996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 644712992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &644747531
 GameObject:
   m_ObjectHideFlags: 0
@@ -131031,6 +131522,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8970610169728041376, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1932117456}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &649930423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 177067868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &650127921
 GameObject:
   m_ObjectHideFlags: 0
@@ -131155,6 +131662,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6372812302420121946, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 91028622}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &650255642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 523839497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &650258232
 GameObject:
   m_ObjectHideFlags: 0
@@ -144848,6 +145371,11 @@ LODGroup:
     - renderer: {fileID: 702905219}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &702944000 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1176570047}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &703174565
 GameObject:
   m_ObjectHideFlags: 0
@@ -147360,6 +147888,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 44634773312545283, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1036527780}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &713659287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362560533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &714108418
 GameObject:
   m_ObjectHideFlags: 0
@@ -148506,6 +149050,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 44634773312545283, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 2020408682}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &719676892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283384617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &719930332 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3545929192018498003, guid: 7cad5d0b80add444b9f218f6bec64385, type: 3}
@@ -149955,6 +150515,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1779780437}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1745317254}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1414023753}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 974885144}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &727019469 stripped
 Transform:
@@ -158152,6 +158721,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.7094017, y: 1, z: 1.7777777}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &768807112 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 2056413121}
+  m_PrefabAsset: {fileID: 0}
 --- !u!23 &769132767 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7647334914223519001, guid: 768507169820cd345bbdd55454a5fd65, type: 3}
@@ -159772,6 +160346,11 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3660411795675919835, guid: 768507169820cd345bbdd55454a5fd65, type: 3}
   m_PrefabInstance: {fileID: 669647802}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &773199870 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 2056751751}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &773383570 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1767710284790687860, guid: 7057c1ede24608e4190a94ed7e93f751, type: 3}
@@ -159911,6 +160490,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.7094017, y: 1, z: 1.7777777}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &773972223 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1644353520}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &774366433
 GameObject:
   m_ObjectHideFlags: 0
@@ -161958,6 +162542,7 @@ GameObject:
   - component: {fileID: 783606472}
   - component: {fileID: 783606471}
   - component: {fileID: 783606470}
+  - component: {fileID: 783606474}
   m_Layer: 0
   m_Name: Ferrari_458_Speciale
   m_TagString: Untagged
@@ -162088,6 +162673,23 @@ Transform:
   - {fileID: 181567214}
   m_Father: {fileID: 2124800903}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &783606474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 783606469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97810a2bfe526034e9d5ae6983fc79fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLineHaptics
+  wheels: []
+  tireMargin: 0.1
+  checkRadius: 12
+  warningAudio: {fileID: 0}
+  showWarningText: 1
 --- !u!1 &783715201
 GameObject:
   m_ObjectHideFlags: 0
@@ -162764,6 +163366,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 785560215}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &786090433 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1767189589}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &786090436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 786090433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &786230007
 GameObject:
   m_ObjectHideFlags: 0
@@ -166093,6 +166716,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 804134731}
   m_Mesh: {fileID: 4300000, guid: 11dc48f17d9d02a499f46dff3637de6a, type: 2}
+--- !u!1 &804417009 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1767189589}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &805428672
 GameObject:
   m_ObjectHideFlags: 0
@@ -166782,6 +167410,27 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+--- !u!1 &807729109 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1547405259}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &807729112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 807729109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!23 &807745288 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4389903029226704593, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
@@ -167815,6 +168464,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 0.08}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &812446743 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1526699075}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &812578749
 GameObject:
   m_ObjectHideFlags: 0
@@ -176536,6 +177190,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 44634773312545283, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 279651730}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &854075357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 639294915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &854306986
 GameObject:
   m_ObjectHideFlags: 0
@@ -184574,6 +185244,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8970610169728041376, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 91028622}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &873313558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 215880621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &873365720
 GameObject:
   m_ObjectHideFlags: 0
@@ -185591,6 +186277,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &877687020 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 565672509}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &878039517
 GameObject:
   m_ObjectHideFlags: 0
@@ -186212,6 +186903,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6372812302420121946, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1526699075}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &881900574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812446743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!65 &882330007
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -190862,6 +191569,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 7.6, y: 6.5, z: 6.1}
   m_Center: {x: 0, y: 3.25, z: 0}
+--- !u!1 &904640213 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 591995899}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &904640216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904640213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &905011962 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6566831120388276272, guid: e09fed4a3a261a541b8b074b7d7293a8, type: 3}
@@ -194590,6 +195318,11 @@ Transform:
   - {fileID: 953016989}
   m_Father: {fileID: 1845434795}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &922651795 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 91028622}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &922757089
 GameObject:
   m_ObjectHideFlags: 0
@@ -197015,6 +197748,27 @@ LODGroup:
     - renderer: {fileID: 934326980}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &935612194 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8206179265868399645, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+  m_PrefabInstance: {fileID: 421991029}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &935612198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 935612194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &935618881
 GameObject:
   m_ObjectHideFlags: 0
@@ -200416,7 +201170,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8206179265868399645, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1571188083}
+    - targetCorrespondingSourceObject: {fileID: 3636550148083881116, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 228583378}
   m_SourcePrefab: {fileID: 100100000, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
 --- !u!4 &956713823 stripped
 Transform:
@@ -204021,6 +204781,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 44634773312545283, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 727019468}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &974885144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116541267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &974976479 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3618908628734791748, guid: e09fed4a3a261a541b8b074b7d7293a8, type: 3}
@@ -207523,6 +208299,11 @@ Transform:
   - {fileID: 1815576628}
   m_Father: {fileID: 1429865812}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &996424632 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1644353520}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &997513979
 GameObject:
   m_ObjectHideFlags: 0
@@ -208184,6 +208965,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1000794759}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1546638980}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 366942078}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1388721009}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &1000794758 stripped
 Transform:
@@ -211026,6 +211816,43 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4947462827643064809, guid: 7057c1ede24608e4190a94ed7e93f751, type: 3}
+--- !u!1 &1017820848 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1256136764}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1017820851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017820848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
+--- !u!114 &1017820852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017820848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1017954206 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2047286309036958839, guid: 4c1f5a45a9baf2847a0a08d1c9a74f12, type: 3}
@@ -211352,6 +212179,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.8392, y: 3.8699994, z: 1.4399998}
   m_Center: {x: 0, y: -0.000015258789, z: 0.71999896}
+--- !u!1 &1020693015 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1547405259}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1020693018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1020693015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1020693884
 GameObject:
   m_ObjectHideFlags: 0
@@ -212941,6 +213789,11 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &1028180612 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 591995899}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1028269246 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8615219257950520841, guid: 7057c1ede24608e4190a94ed7e93f751, type: 3}
@@ -213244,6 +214097,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1028923749}
   m_Mesh: {fileID: 3071279494343147296, guid: 4ddcc9ac770240ccadc87c9d8702c158, type: 3}
+--- !u!1 &1029040927 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1000794757}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1029588357
 GameObject:
   m_ObjectHideFlags: 0
@@ -214937,6 +215795,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1939843392}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 540719099}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1968730154}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 713659287}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &1036527781 stripped
 Transform:
@@ -219661,6 +220528,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6372812302420121946, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 565672509}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1055978157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 877687020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!23 &1056231373 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4570605323154774984, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
@@ -220470,6 +221353,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 44634773312545283, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 2056751751}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1058700954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 773199870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1058905158 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8557371900468793899, guid: 8a60daac5e123be4789cd6bf1d8624a1, type: 3}
@@ -222686,6 +223585,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 44634773312545283, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1620983601}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1071381852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 245001707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1071595853 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4740965700700858751, guid: 8a60daac5e123be4789cd6bf1d8624a1, type: 3}
@@ -230348,6 +231263,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: af24f09c7509fe54e8bb00e7e554ab7a, type: 3}
   m_PrefabInstance: {fileID: 329324374}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1093974685 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1932117456}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1094023330
 GameObject:
   m_ObjectHideFlags: 0
@@ -234407,6 +235327,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -865189784777164570, guid: 7057c1ede24608e4190a94ed7e93f751, type: 3}
+--- !u!1 &1116660692 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1381865475}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1116660695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1116660692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1116883441
 GameObject:
   m_ObjectHideFlags: 0
@@ -235068,6 +236009,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 44634773312545283, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 91028622}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1119956332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 922651795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!21 &1120700738
 Material:
   serializedVersion: 8
@@ -236517,6 +237474,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 44634773312545283, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 354924774}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1126285810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 34296361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!65 &1126767172
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -237713,7 +238686,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8206179265868399645, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 222047282}
+    - targetCorrespondingSourceObject: {fileID: 3636550148083881116, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1887729535}
   m_SourcePrefab: {fileID: 100100000, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
 --- !u!4 &1132416396 stripped
 Transform:
@@ -240364,6 +241343,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8970610169728041376, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 2056413121}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1148006030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768807112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1148335561
 GameObject:
   m_ObjectHideFlags: 0
@@ -242777,6 +243772,27 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -8181573181168898558, guid: a1b2c3d4e5f647889900aabbccdde004, type: 3}
   m_PrefabInstance: {fileID: 1996005220}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1159573870 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 60621512}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1159573873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1159573870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1159776604 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3086206072287077581, guid: 7ce8efca81c2fe1468cd7df836244822, type: 3}
@@ -246192,6 +247208,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1947815145}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1214672355}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1279253681}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1398143653}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &1176570048 stripped
 Transform:
@@ -253430,6 +254455,27 @@ LODGroup:
     - renderer: {fileID: 1213856023}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &1214133063 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1558806876}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1214133066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214133063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1214358117
 GameObject:
   m_ObjectHideFlags: 0
@@ -253568,6 +254614,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6372812302420121946, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1176570047}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1214672355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702944000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1214866096
 GameObject:
   m_ObjectHideFlags: 0
@@ -254471,6 +255533,27 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &1219335709 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 2056413121}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1219335712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1219335709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1219379758 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5209218777720540433, guid: a13421c4142b2fb448e01db2f5481cb3, type: 3}
@@ -259794,6 +260877,7 @@ GameObject:
   - component: {fileID: 1249123749}
   - component: {fileID: 1249123751}
   - component: {fileID: 1249123750}
+  - component: {fileID: 1249123752}
   m_Layer: 0
   m_Name: Garis_Tutup_Petak_Mobil_Selatan
   m_TagString: Untagged
@@ -259873,6 +260957,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1249123748}
   m_Mesh: {fileID: 4300000, guid: 5de3ac0bb37a84a4b88125646be778d0, type: 2}
+--- !u!114 &1249123752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1249123748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1249248037
 GameObject:
   m_ObjectHideFlags: 0
@@ -261276,6 +262376,24 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1256136766}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1425994994}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1425994993}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1017820852}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1017820851}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2097569341}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2097569340}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &1256136765 stripped
 Transform:
@@ -261500,6 +262618,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8970610169728041376, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 279651730}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1257558535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 560036144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1257625563
 GameObject:
   m_ObjectHideFlags: 0
@@ -264641,6 +265775,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1268081981}
   m_Mesh: {fileID: -7174779849246710395, guid: 0a17e3cd306c6544e8b8d632d0ab9d04, type: 3}
+--- !u!1 &1268707124 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 60621512}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1268707127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1268707124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1269284131
 GameObject:
   m_ObjectHideFlags: 0
@@ -265082,6 +266237,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 44634773312545283, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1644353520}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1270129037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996424632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1270569841
 GameObject:
   m_ObjectHideFlags: 0
@@ -266190,6 +267361,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1279253678 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1176570047}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1279253681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279253678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1279817507 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1385551387887312673, guid: a7c4e91d3b52480fb6d2194c8e0f53a2, type: 3}
@@ -270204,6 +271396,27 @@ LODGroup:
     - renderer: {fileID: 1298997034}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &1299367987 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1381865475}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1299367990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1299367987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1299422026
 GameObject:
   m_ObjectHideFlags: 0
@@ -271314,6 +272527,11 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6480160067951591733, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 727019468}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1306980942 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 591995899}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1306997883
 GameObject:
   m_ObjectHideFlags: 0
@@ -271595,6 +272813,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 44634773312545283, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 10641604}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1307443535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 556238715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1307642638
 GameObject:
   m_ObjectHideFlags: 0
@@ -277539,6 +278773,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1340693135}
   m_Mesh: {fileID: -5957715979481969981, guid: 3bf94a78a1211c648b400a8f599e6d27, type: 3}
+--- !u!1 &1340721690 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1000794757}
+  m_PrefabAsset: {fileID: 0}
 --- !u!23 &1341076215 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8243438735889250097, guid: 30f2de9c0a56e5245b1d4b286acb3871, type: 3}
@@ -285700,6 +286939,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1805231048}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1721746441}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1116660695}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1299367990}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &1381865476 stripped
 Transform:
@@ -286216,6 +287464,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1385554607 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1526699075}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1385554610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1385554607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1385559210
 GameObject:
   m_ObjectHideFlags: 0
@@ -286924,6 +288193,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 44634773312545283, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1000794757}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1388721009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1340721690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1389022348
 GameObject:
   m_ObjectHideFlags: 0
@@ -288429,6 +289714,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1394789241}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1705846181}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1471396919}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2024030607}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &1394789240 stripped
 Transform:
@@ -289023,6 +290317,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -6380885233400153878, guid: a7c4e91d3b52480fb6d2194c8e0f53a2, type: 3}
   m_PrefabInstance: {fileID: 1995003001}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1398143650 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1176570047}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1398143653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398143650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1398430572 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4019345038984505221, guid: e09fed4a3a261a541b8b074b7d7293a8, type: 3}
@@ -291982,6 +293297,27 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4780553419972735319, guid: 768507169820cd345bbdd55454a5fd65, type: 3}
   m_PrefabInstance: {fileID: 669647802}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1414023750 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 727019468}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1414023753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414023750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1414343300
 GameObject:
   m_ObjectHideFlags: 0
@@ -295096,6 +296432,38 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6372812302420121946, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1256136764}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1425994993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493050885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
+--- !u!114 &1425994994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493050885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1426917420
 GameObject:
   m_ObjectHideFlags: 0
@@ -296554,6 +297922,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6372812302420121946, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 60621512}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1431270975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 451922911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1001 &1431614947
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -298421,6 +299805,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8970610169728041376, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1644353520}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1436765543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 773972223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1436831938
 GameObject:
   m_ObjectHideFlags: 0
@@ -305783,6 +307183,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8970610169728041376, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1394789239}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1471396919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163783146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1471592279 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7432726495608005486, guid: 8f43d66ec1b7664458ef68e60b11076a, type: 3}
@@ -306870,6 +308286,11 @@ LODGroup:
     - renderer: {fileID: 1477036865}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &1477142084 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1526699075}
+  m_PrefabAsset: {fileID: 0}
 --- !u!65 &1477486673
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -317501,6 +318922,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1926573941}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 881900574}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1385554610}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1995761240}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &1526699076 stripped
 Transform:
@@ -321693,6 +323123,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6372812302420121946, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1000794757}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1546638980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1029040927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1547228786 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4416508997466502951, guid: 7cad5d0b80add444b9f218f6bec64385, type: 3}
@@ -321842,7 +323288,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 20
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5743842948307834163, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -321911,6 +323357,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1547405261}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1020693018}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1810698552}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 807729112}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &1547405260 stripped
 Transform:
@@ -322289,6 +323744,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1755316630182157510, guid: b2c3d4e5f6a748889900aabbccdd0007, type: 3}
+--- !u!1 &1548949878 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 2056751751}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1548949881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1548949878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!21 &1549004683
 Material:
   serializedVersion: 8
@@ -323915,6 +325391,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1558806878}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 644040725}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 470698740}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1214133066}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &1558806877 stripped
 Transform:
@@ -324889,6 +326374,7 @@ GameObject:
   - component: {fileID: 1569047549}
   - component: {fileID: 1569047551}
   - component: {fileID: 1569047550}
+  - component: {fileID: 1569047552}
   m_Layer: 0
   m_Name: Garis_Tutup_Mobil_Barat_Selatan
   m_TagString: Untagged
@@ -324968,6 +326454,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1569047548}
   m_Mesh: {fileID: 4300000, guid: 5de3ac0bb37a84a4b88125646be778d0, type: 2}
+--- !u!114 &1569047552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1569047548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1570509046
 GameObject:
   m_ObjectHideFlags: 0
@@ -325203,6 +326705,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1571027983}
   m_Mesh: {fileID: -1057649686869701149, guid: 290a0ab36f140ff4290515df3aad8a5a, type: 3}
+--- !u!1 &1571188079 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8206179265868399645, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+  m_PrefabInstance: {fileID: 956713822}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1571188083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1571188079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1571332299
 GameObject:
   m_ObjectHideFlags: 0
@@ -334606,6 +336129,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1620983603}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1951529547}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1704548951}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1071381852}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &1620983602 stripped
 Transform:
@@ -338900,6 +340432,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1644353522}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1770818704}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1436765543}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1270129037}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &1644353521 stripped
 Transform:
@@ -342710,6 +344251,11 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7cad5d0b80add444b9f218f6bec64385, type: 3}
   m_PrefabInstance: {fileID: 1781266721}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1667787965 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 2056413121}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1668056179 stripped
 GameObject:
@@ -348956,6 +350502,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1703746043}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1704548948 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1620983601}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1704548951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1704548948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1704905758
 GameObject:
   m_ObjectHideFlags: 0
@@ -349376,6 +350943,27 @@ LODGroup:
     - renderer: {fileID: 1705828322}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &1705846178 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1394789239}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1705846181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1705846178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1706328257
 GameObject:
   m_ObjectHideFlags: 0
@@ -351173,6 +352761,27 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &1718671354 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 2056751751}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1718671357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718671354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1718804842
 GameObject:
   m_ObjectHideFlags: 0
@@ -351709,6 +353318,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1403143043862659277, guid: 0a17e3cd306c6544e8b8d632d0ab9d04, type: 3}
+--- !u!1 &1721746438 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1381865475}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1721746441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1721746438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1722193898 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4290772197656279300, guid: a1b2c3d4e5f647889900aabbccdde005, type: 3}
@@ -354547,6 +356177,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6828755476289934100, guid: a7c4e91d3b52480fb6d2194c8e0f53a2, type: 3}
   m_PrefabInstance: {fileID: 1995003001}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1741143922 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 2020408682}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1741143925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1741143922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!23 &1741162315 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7710816756732874841, guid: 768507169820cd345bbdd55454a5fd65, type: 3}
@@ -355410,6 +357061,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3900246170844155973, guid: 0a17e3cd306c6544e8b8d632d0ab9d04, type: 3}
+--- !u!1 &1745317251 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 727019468}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1745317254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1745317251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!4 &1746241316 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 003c6fc1561a4e2935cdf1d3e6ab495d, type: 3}
@@ -356907,6 +358579,27 @@ LODGroup:
     - renderer: {fileID: 1756597861}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &1758494938 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8206179265868399645, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+  m_PrefabInstance: {fileID: 492871242}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1758494942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1758494938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1758653000
 GameObject:
   m_ObjectHideFlags: 0
@@ -358935,6 +360628,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1767189591}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2058943776}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1987625872}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 786090436}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &1767189590 stripped
 Transform:
@@ -359481,6 +361183,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6372812302420121946, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 279651730}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1768825115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 162171906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1769106199
 GameObject:
   m_ObjectHideFlags: 0
@@ -359997,6 +361715,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2605833028818867512, guid: 0a17e3cd306c6544e8b8d632d0ab9d04, type: 3}
+--- !u!1 &1770818701 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1644353520}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1770818704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770818701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1770901139
 GameObject:
   m_ObjectHideFlags: 0
@@ -364959,6 +366698,27 @@ Transform:
   - {fileID: 837219148}
   m_Father: {fileID: 959556516}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1787975975 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 354924774}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1787975978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1787975975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1788231933
 GameObject:
   m_ObjectHideFlags: 0
@@ -369605,6 +371365,27 @@ LODGroup:
     - renderer: {fileID: 1810642016}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &1810698549 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1547405259}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1810698552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810698549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1810859760
 GameObject:
   m_ObjectHideFlags: 0
@@ -370133,6 +371914,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6372812302420121946, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 591995899}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1813657357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1028180612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1813724775
 GameObject:
   m_ObjectHideFlags: 0
@@ -380903,6 +382700,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4505467934654968207, guid: 361020b70f8e1a14d9e9433befbda0a5, type: 3}
   m_PrefabInstance: {fileID: 1873560580}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1873682831 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 354924774}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1873682834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1873682831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1874260025 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -2405507834280824921, guid: 4c1f5a45a9baf2847a0a08d1c9a74f12, type: 3}
@@ -381789,6 +383607,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1877916863}
   m_Mesh: {fileID: 2449395946032977368, guid: 290a0ab36f140ff4290515df3aad8a5a, type: 3}
+--- !u!1 &1878042553 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 584058330}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1878042556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878042553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!95 &1878868923
 Animator:
   serializedVersion: 7
@@ -383691,6 +385530,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1887578970}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1887729531 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3636550148083881116, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+  m_PrefabInstance: {fileID: 1132416395}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1887729535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1887729531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1888213564
 GameObject:
   m_ObjectHideFlags: 0
@@ -384783,6 +386643,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6372812302420121946, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 10641604}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1892450551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 52930523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1892796479
 GameObject:
   m_ObjectHideFlags: 0
@@ -386319,6 +388195,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5075934335831128744, guid: 0a17e3cd306c6544e8b8d632d0ab9d04, type: 3}
+--- !u!1 &1902637128 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 584058330}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1902637131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902637128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!23 &1902700851 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8005706615633429072, guid: 4ddcc9ac770240ccadc87c9d8702c158, type: 3}
@@ -391756,6 +393653,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2032023421}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2051214271}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 649930423}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2055154944}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &1932117457 stripped
 Transform:
@@ -392568,6 +394474,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8970610169728041376, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 591995899}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1936363765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1306980942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1936501616
 GameObject:
   m_ObjectHideFlags: 0
@@ -395413,6 +397335,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b2c3d4e5f6a748889900aabbccdd0016, type: 3}
   m_PrefabInstance: {fileID: 189512821}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1951089606 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 565672509}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1951089609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1951089606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1951406244
 GameObject:
   m_ObjectHideFlags: 0
@@ -395531,6 +397474,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6372812302420121946, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1620983601}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1951529547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 416798978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1951539356
 GameObject:
   m_ObjectHideFlags: 0
@@ -397435,6 +399394,27 @@ LODGroup:
     - renderer: {fileID: 1610880145}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &1959863340 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3636550148083881116, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+  m_PrefabInstance: {fileID: 492871242}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1959863344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1959863340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1960472058
 GameObject:
   m_ObjectHideFlags: 0
@@ -398553,6 +400533,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8970610169728041376, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1036527780}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1968730154
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 549013675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1968815270
 GameObject:
   m_ObjectHideFlags: 0
@@ -402918,6 +404914,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3600294589774930483, guid: e09fed4a3a261a541b8b074b7d7293a8, type: 3}
+--- !u!1 &1987625869 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1767189589}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1987625872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987625869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1987693999 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3452683156973002798, guid: 4c1f5a45a9baf2847a0a08d1c9a74f12, type: 3}
@@ -408169,6 +410186,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 44634773312545283, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1526699075}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1995761240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1477142084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1995818906 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1810168500271207674, guid: 7cad5d0b80add444b9f218f6bec64385, type: 3}
@@ -411917,6 +413950,27 @@ LODGroup:
     - renderer: {fileID: 228970707}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!1 &1996089975 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 565672509}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1996089978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1996089975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &1997229370
 GameObject:
   m_ObjectHideFlags: 0
@@ -419686,6 +421740,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2020408684}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1741143925}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2078810759}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 719676892}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &2020408683 stripped
 Transform:
@@ -420587,6 +422650,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2023766535}
   m_Mesh: {fileID: 9067063603698439864, guid: 3bf94a78a1211c648b400a8f599e6d27, type: 3}
+--- !u!1 &2024030604 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1394789239}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2024030607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2024030604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &2024347880 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3675721886317045275, guid: 8f43d66ec1b7664458ef68e60b11076a, type: 3}
@@ -425263,6 +427347,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 0.08}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &2051214268 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1932117456}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2051214271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2051214268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &2052162418 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -264193935982143915, guid: 4c1f5a45a9baf2847a0a08d1c9a74f12, type: 3}
@@ -425841,6 +427946,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2053632132}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2054041329 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8206179265868399645, guid: 06839a4d1f189e0439765c32b32fc028, type: 3}
+  m_PrefabInstance: {fileID: 131333980}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2054041333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2054041329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &2054057848
 GameObject:
   m_ObjectHideFlags: 0
@@ -426069,6 +428195,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 44634773312545283, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1932117456}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2055154944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1093974685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &2055364526 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8166020417193029906, guid: 92a112e25cee4cc48ad9e9374ef43540, type: 3}
@@ -426217,6 +428359,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2056413123}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2140510859}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1148006030}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1219335712}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &2056413122 stripped
 Transform:
@@ -426341,6 +428492,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4120509996207598079, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2056751753}
+    - targetCorrespondingSourceObject: {fileID: 4912140412378471750, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1548949881}
+    - targetCorrespondingSourceObject: {fileID: 980306565992257542, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1718671357}
+    - targetCorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1058700954}
   m_SourcePrefab: {fileID: 100100000, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
 --- !u!4 &2056751752 stripped
 Transform:
@@ -427001,6 +429161,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6372812302420121946, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 1767189589}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2058943776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804417009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &2059080053 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7880624259973631110, guid: 8f43d66ec1b7664458ef68e60b11076a, type: 3}
@@ -430766,6 +432942,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8970610169728041376, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 2020408682}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2078810759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 278675868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &2078833031 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6543207666162020722, guid: ba8869390222c15498baa2d273fe853c, type: 3}
@@ -433612,6 +435804,43 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1939378397852547462, guid: 0a17e3cd306c6544e8b8d632d0ab9d04, type: 3}
+--- !u!1 &2097569337 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 1256136764}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2097569340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097569337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
+--- !u!114 &2097569341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097569337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &2097603372 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5017264214922430948, guid: 7cad5d0b80add444b9f218f6bec64385, type: 3}
@@ -433996,6 +436225,7 @@ GameObject:
   - component: {fileID: 2099405401}
   - component: {fileID: 2099405403}
   - component: {fileID: 2099405402}
+  - component: {fileID: 2099405404}
   m_Layer: 0
   m_Name: Garis_Tutup_Mobil_Barat_Utara
   m_TagString: Untagged
@@ -434075,6 +436305,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2099405400}
   m_Mesh: {fileID: 4300000, guid: 5de3ac0bb37a84a4b88125646be778d0, type: 2}
+--- !u!114 &2099405404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2099405400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &2099552144 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3509312204361625438, guid: 92a112e25cee4cc48ad9e9374ef43540, type: 3}
@@ -438122,6 +440368,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.7777777, y: 1, z: 1.7777777}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &2114466892 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6514585922439279526, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
+  m_PrefabInstance: {fileID: 584058330}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2114466895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2114466892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!1 &2114936028 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6201175802507920965, guid: 4c1f5a45a9baf2847a0a08d1c9a74f12, type: 3}
@@ -442841,6 +445108,22 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6372812302420121946, guid: 91b928f7921ea0441a825612d86ae7f3, type: 3}
   m_PrefabInstance: {fileID: 2056413121}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2140510859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667787965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aca52338a1582c4d8924da135ad4a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParkingLine
+  violationColor: {r: 0.9, g: 0.08, b: 0.08, a: 1}
+  fadeSpeed: 12
+  pulseSpeed: 8
+  pulseDepth: 0.35
 --- !u!23 &2141507053 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4743958200651261006, guid: 768507169820cd345bbdd55454a5fd65, type: 3}
