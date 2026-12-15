@@ -30,6 +30,10 @@ public class RandomForestParkingAI : MonoBehaviour
     [Header("Random Forest Model")]
     public TextAsset modelJson;
 
+    [Header("Model Status")]
+    public float LastConfidence { get; private set; }
+    public bool ModelLoaded => modelLoaded;
+
     private ParkingForestData forest;
     private bool modelLoaded = false;
 
@@ -73,7 +77,7 @@ public class RandomForestParkingAI : MonoBehaviour
         }
         catch (Exception e)
         {
-            Debug.LogError("JSON Error: " + e);
+            Debug.LogError("JSON Error: " + e.Message);
             return;
         }
 
@@ -92,9 +96,11 @@ public class RandomForestParkingAI : MonoBehaviour
     }
 
     // ==========================================
-    // RANDOM FOREST PREDICTION
+    // PREDICTION
     // ==========================================
 
+    // Method lama tetap tersedia agar kompatibel
+    // dengan script lain yang memanggil Predict().
     public int Predict(
         float offsetX,
         float offsetZ,
@@ -102,10 +108,40 @@ public class RandomForestParkingAI : MonoBehaviour
         float boundaryViolation
     )
     {
+        float confidence;
+
+        if (!TryPredict(
+            offsetX,
+            offsetZ,
+            angleError,
+            boundaryViolation,
+            out int prediction,
+            out confidence))
+        {
+            return -1;
+        }
+
+        return prediction;
+    }
+
+    // Method baru: prediksi + vote agreement
+    public bool TryPredict(
+        float offsetX,
+        float offsetZ,
+        float angleError,
+        float boundaryViolation,
+        out int prediction,
+        out float confidence
+    )
+    {
+        prediction = -1;
+        confidence = 0f;
+        LastConfidence = 0f;
+
         if (!modelLoaded || forest == null)
         {
             Debug.LogError("Model belum siap!");
-            return -1;
+            return false;
         }
 
         float[] input =
@@ -116,8 +152,19 @@ public class RandomForestParkingAI : MonoBehaviour
             boundaryViolation
         };
 
-        float[] totalVotes = new float[CLASS_COUNT];
+        // Validasi input
+        foreach (float value in input)
+        {
+            if (float.IsNaN(value) || float.IsInfinity(value))
+            {
+                Debug.LogError("Input AI tidak valid!");
+                return false;
+            }
+        }
 
+        int[] treeVotes = new int[CLASS_COUNT];
+
+        // Setiap pohon memberikan satu suara
         for (int t = 0; t < forest.trees.Length; t++)
         {
             ParkingTreeData tree = forest.trees[t];
@@ -126,7 +173,7 @@ public class RandomForestParkingAI : MonoBehaviour
                 tree.nodes.Length == 0)
             {
                 Debug.LogError("Pohon kosong: " + t);
-                return -1;
+                return false;
             }
 
             int nodeIndex = 0;
@@ -137,11 +184,8 @@ public class RandomForestParkingAI : MonoBehaviour
                 if (nodeIndex < 0 ||
                     nodeIndex >= tree.nodes.Length)
                 {
-                    Debug.LogError(
-                        "Node index tidak valid. Pohon: " + t +
-                        ", Node: " + nodeIndex
-                    );
-                    return -1;
+                    Debug.LogError("Node index tidak valid!");
+                    return false;
                 }
 
                 ParkingNodeData node = tree.nodes[nodeIndex];
@@ -149,7 +193,7 @@ public class RandomForestParkingAI : MonoBehaviour
                 if (node == null)
                 {
                     Debug.LogError("Node null pada pohon: " + t);
-                    return -1;
+                    return false;
                 }
 
                 // Leaf node
@@ -158,10 +202,8 @@ public class RandomForestParkingAI : MonoBehaviour
 
                 if (node.feature >= FEATURE_COUNT)
                 {
-                    Debug.LogError(
-                        "Feature index tidak valid: " + node.feature
-                    );
-                    return -1;
+                    Debug.LogError("Feature index tidak valid!");
+                    return false;
                 }
 
                 if (node.left < 0 ||
@@ -169,8 +211,8 @@ public class RandomForestParkingAI : MonoBehaviour
                     node.right < 0 ||
                     node.right >= tree.nodes.Length)
                 {
-                    Debug.LogError("Cabang node tidak valid: " + t);
-                    return -1;
+                    Debug.LogError("Cabang node tidak valid!");
+                    return false;
                 }
 
                 if (input[node.feature] <= node.threshold)
@@ -183,40 +225,69 @@ public class RandomForestParkingAI : MonoBehaviour
                 if (steps > tree.nodes.Length)
                 {
                     Debug.LogError("Loop node terdeteksi!");
-                    return -1;
+                    return false;
                 }
             }
 
-            // Ambil leaf
+            // Ambil hasil leaf
             ParkingNodeData leaf = tree.nodes[nodeIndex];
 
             if (leaf.votes == null ||
                 leaf.votes.Length != CLASS_COUNT)
             {
-                Debug.LogError(
-                    "Votes tidak valid pada pohon " + t +
-                    ". Panjang: " +
-                    (leaf.votes == null ? 0 : leaf.votes.Length)
-                );
-                return -1;
+                Debug.LogError("Votes tidak valid pada pohon: " + t);
+                return false;
             }
+
+            // Cari kelas dengan nilai votes tertinggi
+            int bestClass = 0;
 
             for (int i = 0; i < CLASS_COUNT; i++)
             {
-                totalVotes[i] += leaf.votes[i];
+                float vote = leaf.votes[i];
+
+                if (float.IsNaN(vote) ||
+                    float.IsInfinity(vote) ||
+                    vote < 0f)
+                {
+                    Debug.LogError("Nilai votes tidak valid!");
+                    return false;
+                }
+
+                if (vote > leaf.votes[bestClass])
+                    bestClass = i;
             }
+
+            float totalLeafVotes = 0f;
+
+            for (int i = 0; i < CLASS_COUNT; i++)
+                totalLeafVotes += leaf.votes[i];
+
+            if (totalLeafVotes <= 0f)
+            {
+                Debug.LogError("Leaf tidak memiliki votes!");
+                return false;
+            }
+
+            treeVotes[bestClass]++;
         }
 
-        // Cari vote tertinggi
+        // Cari kelas yang paling banyak dipilih pohon
         int bestIndex = 0;
 
         for (int i = 1; i < CLASS_COUNT; i++)
         {
-            if (totalVotes[i] > totalVotes[bestIndex])
+            if (treeVotes[i] > treeVotes[bestIndex])
                 bestIndex = i;
         }
 
-        int prediction = forest.classes[bestIndex];
+        prediction = forest.classes[bestIndex];
+
+        // Vote agreement, bukan probabilitas terkalibrasi
+        confidence =
+            (float)treeVotes[bestIndex] / forest.trees.Length;
+
+        LastConfidence = confidence;
 
         Debug.Log("=== HASIL RANDOM FOREST ===");
 
@@ -224,13 +295,14 @@ public class RandomForestParkingAI : MonoBehaviour
         {
             Debug.Log(
                 "Vote kelas " + forest.classes[i] +
-                ": " + totalVotes[i]
+                ": " + treeVotes[i]
             );
         }
 
         Debug.Log("Prediksi: " + GetLabel(prediction));
+        Debug.Log("Vote Agreement: " + (confidence * 100f) + "%");
 
-        return prediction;
+        return true;
     }
 
     // ==========================================
@@ -265,21 +337,28 @@ public class RandomForestParkingAI : MonoBehaviour
         Debug.Log("=== TEST PREDIKSI AI ===");
 
         if (!modelLoaded)
-        {
-            Debug.Log("Memuat ulang model...");
             LoadModel();
-        }
 
         if (!modelLoaded)
             return;
 
-        int result = Predict(
+        bool success = TryPredict(
             -0.05f,
             0.23f,
             0.20f,
-            0f
+            0f,
+            out int result,
+            out float confidence
         );
 
-        Debug.Log("HASIL AKHIR: " + GetLabel(result));
+        if (success)
+        {
+            Debug.Log("HASIL AKHIR: " + GetLabel(result));
+            Debug.Log("CONFIDENCE: " + (confidence * 100f) + "%");
+        }
+        else
+        {
+            Debug.LogWarning("AI gagal memberikan prediksi.");
+        }
     }
 }

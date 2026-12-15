@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using TMPro;
 
 public class ParkingAlignmentData : MonoBehaviour
 {
@@ -10,14 +11,20 @@ public class ParkingAlignmentData : MonoBehaviour
     [Header("Referensi Slot Parkir")]
     public Transform parkingSlot;
 
-    [Header("Referensi AI")]
-    public RandomForestParkingAI parkingAI;
+    [Header("Referensi AI Controller")]
+    public ParkingAssessmentController assessmentController;
+
+    [Header("Referensi UI Dashboard")]
+    public TMP_Text offsetXText;
+    public TMP_Text offsetZText;
+    public TMP_Text angleText;
+    public TMP_Text boundaryText;
 
     [Header("Ukuran Slot")]
     public float slotWidth = 2.9f;
     public float slotLength = 5.8f;
 
-    [Header("Hasil Pembacaan AI")]
+    [Header("Hasil Pembacaan")]
     public float offset_x;
     public float offset_z;
     public float angle_error;
@@ -27,9 +34,12 @@ public class ParkingAlignmentData : MonoBehaviour
 
     void Update()
     {
-        if (carRoot == null || bodyCollider == null ||
+        if (carRoot == null ||
+            bodyCollider == null ||
             parkingSlot == null)
+        {
             return;
+        }
 
         // Menghitung posisi pusat mobil
         Vector3 carCenterWorld =
@@ -52,18 +62,29 @@ public class ParkingAlignmentData : MonoBehaviour
             parkingSlot.forward, Vector3.up
         );
 
-        float rawAngle = Vector3.Angle(
-            carForward, slotForward
-        );
-
         angle_error = Mathf.Min(
-            rawAngle, 180f - rawAngle
+            Vector3.Angle(carForward, slotForward),
+            180f - Vector3.Angle(carForward, slotForward)
         );
 
-        // Memeriksa batas slot
+        // Memeriksa batas parkir
         boundary_violation = CheckBoundary();
 
-        // Menampilkan data setiap satu detik
+        // Memperbarui dashboard
+        UpdateDashboard();
+
+        // Mengirim data ke controller
+        if (assessmentController != null)
+        {
+            assessmentController.ProcessReading(
+                offset_x,
+                offset_z,
+                angle_error,
+                boundary_violation
+            );
+        }
+
+        // Debug log setiap satu detik
         if (Time.time >= nextLogTime)
         {
             Debug.Log(
@@ -75,42 +96,38 @@ public class ParkingAlignmentData : MonoBehaviour
 
             nextLogTime = Time.time + 1f;
         }
-
-        // Tekan P untuk menjalankan AI
-        if (Input.GetKeyDown(KeyCode.P))
-        {
-            TestParkingAI();
-        }
     }
 
-    void TestParkingAI()
+    // ==========================================
+    // UPDATE DASHBOARD
+    // ==========================================
+
+    void UpdateDashboard()
     {
-        if (parkingAI == null)
+        if (offsetXText != null)
+            offsetXText.text = $"OFFSET X : {offset_x:F2} m";
+
+        if (offsetZText != null)
+            offsetZText.text = $"OFFSET Z : {offset_z:F2} m";
+
+        if (angleText != null)
+            angleText.text = $"ANGLE ERROR : {angle_error:F2}°";
+
+        if (boundaryText != null)
         {
-            Debug.LogError(
-                "Parking AI belum dihubungkan!"
-            );
-            return;
+            boundaryText.text = boundary_violation
+                ? "BOUNDARY : TERLEWATI"
+                : "BOUNDARY : AMAN";
+
+            boundaryText.color = boundary_violation
+                ? Color.red
+                : Color.green;
         }
-
-        float boundaryValue =
-            boundary_violation ? 1f : 0f;
-
-        int prediction = parkingAI.Predict(
-            offset_x,
-            offset_z,
-            angle_error,
-            boundaryValue
-        );
-
-        Debug.Log(
-            "=== PENILAIAN PARKIR AI ==="
-        );
-
-        Debug.Log(
-            "HASIL: " + parkingAI.GetLabel(prediction)
-        );
     }
+
+    // ==========================================
+    // CHECK PARKING BOUNDARY
+    // ==========================================
 
     bool CheckBoundary()
     {
@@ -133,8 +150,10 @@ public class ParkingAlignmentData : MonoBehaviour
                 Vector3 slotCorner =
                     parkingSlot.InverseTransformPoint(worldCorner);
 
-                if (Mathf.Abs(slotCorner.x) > slotWidth / 2f ||
-                    Mathf.Abs(slotCorner.z) > slotLength / 2f)
+                if (
+                    Mathf.Abs(slotCorner.x) > slotWidth / 2f ||
+                    Mathf.Abs(slotCorner.z) > slotLength / 2f
+                )
                 {
                     return true;
                 }
