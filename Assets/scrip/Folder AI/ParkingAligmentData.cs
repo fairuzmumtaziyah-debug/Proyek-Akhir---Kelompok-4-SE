@@ -10,6 +10,9 @@ public class ParkingAlignmentData : MonoBehaviour
     [Header("Referensi Slot Parkir")]
     public Transform parkingSlot;
 
+    [Header("Referensi AI")]
+    public RandomForestParkingAI parkingAI;
+
     [Header("Ukuran Slot")]
     public float slotWidth = 2.9f;
     public float slotLength = 5.8f;
@@ -28,7 +31,7 @@ public class ParkingAlignmentData : MonoBehaviour
             parkingSlot == null)
             return;
 
-        // Posisi pusat collider mobil dalam koordinat slot
+        // Menghitung posisi pusat mobil
         Vector3 carCenterWorld =
             bodyCollider.transform.TransformPoint(
                 bodyCollider.center
@@ -40,7 +43,7 @@ public class ParkingAlignmentData : MonoBehaviour
         offset_x = localPosition.x;
         offset_z = localPosition.z;
 
-        // Menghitung perbedaan arah mobil dan slot
+        // Menghitung sudut mobil
         Vector3 carForward = Vector3.ProjectOnPlane(
             carRoot.forward, Vector3.up
         );
@@ -50,13 +53,14 @@ public class ParkingAlignmentData : MonoBehaviour
         );
 
         float rawAngle = Vector3.Angle(
-        carForward, slotForward
+            carForward, slotForward
         );
 
         angle_error = Mathf.Min(
-        rawAngle, 180f - rawAngle
+            rawAngle, 180f - rawAngle
         );
-        // Memeriksa seluruh sudut collider mobil
+
+        // Memeriksa batas slot
         boundary_violation = CheckBoundary();
 
         // Menampilkan data setiap satu detik
@@ -71,6 +75,41 @@ public class ParkingAlignmentData : MonoBehaviour
 
             nextLogTime = Time.time + 1f;
         }
+
+        // Tekan P untuk menjalankan AI
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            TestParkingAI();
+        }
+    }
+
+    void TestParkingAI()
+    {
+        if (parkingAI == null)
+        {
+            Debug.LogError(
+                "Parking AI belum dihubungkan!"
+            );
+            return;
+        }
+
+        float boundaryValue =
+            boundary_violation ? 1f : 0f;
+
+        int prediction = parkingAI.Predict(
+            offset_x,
+            offset_z,
+            angle_error,
+            boundaryValue
+        );
+
+        Debug.Log(
+            "=== PENILAIAN PARKIR AI ==="
+        );
+
+        Debug.Log(
+            "HASIL: " + parkingAI.GetLabel(prediction)
+        );
     }
 
     bool CheckBoundary()
