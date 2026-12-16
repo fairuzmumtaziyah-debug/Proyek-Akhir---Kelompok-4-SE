@@ -1,7 +1,6 @@
 
 using UnityEngine;
 using TMPro;
-using System;
 
 public class ParkingAlignmentData : MonoBehaviour
 {
@@ -77,16 +76,29 @@ public class ParkingAlignmentData : MonoBehaviour
 
     private Rigidbody carRigidbody;
 
+    // ==========================================
+    // START
+    // ==========================================
+
     void Start()
     {
         if (carRoot != null)
+        {
             carRigidbody = carRoot.GetComponent<Rigidbody>();
+        }
 
         CurrentTrackingState = TrackingState.Lost;
         trackingReliability = 0f;
 
         UpdateTrackingDashboard();
+
+        // Beri tahu controller bahwa tracking belum tersedia.
+        NotifyControllerTrackingState();
     }
+
+    // ==========================================
+    // UPDATE
+    // ==========================================
 
     void Update()
     {
@@ -107,7 +119,7 @@ public class ParkingAlignmentData : MonoBehaviour
         if (CurrentTrackingState == TrackingState.Lost)
             return;
 
-        // Menghitung posisi pusat mobil
+        // Menghitung posisi pusat mobil.
         Vector3 carCenterWorld =
             bodyCollider.transform.TransformPoint(
                 bodyCollider.center
@@ -119,13 +131,15 @@ public class ParkingAlignmentData : MonoBehaviour
         offset_x = localPosition.x;
         offset_z = localPosition.z;
 
-        // Menghitung sudut mobil
+        // Menghitung sudut mobil.
         Vector3 carForward = Vector3.ProjectOnPlane(
-            carRoot.forward, Vector3.up
+            carRoot.forward,
+            Vector3.up
         );
 
         Vector3 slotForward = Vector3.ProjectOnPlane(
-            parkingSlot.forward, Vector3.up
+            parkingSlot.forward,
+            Vector3.up
         );
 
         if (carForward.sqrMagnitude < 0.0001f ||
@@ -136,20 +150,20 @@ public class ParkingAlignmentData : MonoBehaviour
         }
 
         float angle = Vector3.Angle(
-            carForward, slotForward
+            carForward,
+            slotForward
         );
 
         angle_error = Mathf.Min(angle, 180f - angle);
 
-        // Memeriksa batas parkir
+        // Memeriksa batas parkir.
         boundary_violation = CheckBoundary();
 
-        // Memperbarui dashboard
+        // Memperbarui dashboard.
         UpdateDashboard();
-
         UpdateTrackingDashboard();
 
-        // Mengirim data ke controller
+        // Mengirim data ke controller.
         if (assessmentController != null)
         {
             assessmentController.ProcessReading(
@@ -160,6 +174,7 @@ public class ParkingAlignmentData : MonoBehaviour
             );
         }
 
+        // Debug log.
         if (Time.time >= nextLogTime)
         {
             Debug.Log(
@@ -205,6 +220,7 @@ public class ParkingAlignmentData : MonoBehaviour
             return;
         }
 
+        // Pembacaan pertama.
         if (!hasPreviousSample)
         {
             previousPosition = currentPosition;
@@ -214,6 +230,7 @@ public class ParkingAlignmentData : MonoBehaviour
             trackingReliability = 1f;
 
             recoveryReadings++;
+
             UpdateTrackingState();
 
             return;
@@ -221,20 +238,27 @@ public class ParkingAlignmentData : MonoBehaviour
 
         float deltaTime = trackingSampleInterval;
 
+        // Kecepatan berdasarkan perubahan Transform.
         Vector3 observedVelocity =
             (currentPosition - previousPosition) / deltaTime;
 
+        // Kecepatan berdasarkan Rigidbody.
         Vector3 physicsVelocity = carRigidbody.linearVelocity;
 
         float positionDifference =
-            Vector3.Distance(observedVelocity, physicsVelocity);
+            Vector3.Distance(
+                observedVelocity,
+                physicsVelocity
+            );
 
+        // Kecepatan sudut berdasarkan perubahan rotasi.
         float observedAngularSpeed =
             Quaternion.Angle(
                 previousRotation,
                 currentRotation
             ) / deltaTime;
 
+        // Kecepatan sudut berdasarkan Rigidbody.
         float physicsAngularSpeed =
             carRigidbody.angularVelocity.magnitude *
             Mathf.Rad2Deg;
@@ -243,8 +267,7 @@ public class ParkingAlignmentData : MonoBehaviour
             observedAngularSpeed - physicsAngularSpeed
         );
 
-        // Skor konsistensi posisi dan rotasi.
-        // Toleransi perlu dikalibrasi melalui pengujian.
+        // Menghitung skor konsistensi.
         float positionScore =
             Mathf.Clamp01(1f - positionDifference / 2f);
 
@@ -266,15 +289,21 @@ public class ParkingAlignmentData : MonoBehaviour
 
     void UpdateTrackingState()
     {
+        TrackingState previousState = CurrentTrackingState;
+
         if (trackingReliability < degradedThreshold)
         {
             recoveryReadings = 0;
             lostReadings++;
 
             if (lostReadings >= lostReadingsRequired)
+            {
                 CurrentTrackingState = TrackingState.Lost;
+            }
             else
+            {
                 CurrentTrackingState = TrackingState.Degraded;
+            }
         }
         else if (trackingReliability >= recoveryThreshold)
         {
@@ -282,7 +311,9 @@ public class ParkingAlignmentData : MonoBehaviour
             recoveryReadings++;
 
             if (recoveryReadings >= recoveryReadingsRequired)
+            {
                 CurrentTrackingState = TrackingState.Stable;
+            }
         }
         else
         {
@@ -290,14 +321,29 @@ public class ParkingAlignmentData : MonoBehaviour
             recoveryReadings = 0;
 
             if (CurrentTrackingState == TrackingState.Stable)
+            {
                 CurrentTrackingState = TrackingState.Degraded;
+            }
         }
 
         UpdateTrackingDashboard();
+
+        // Kirim pemberitahuan jika status berubah.
+        if (previousState != CurrentTrackingState)
+        {
+            NotifyControllerTrackingState();
+        }
     }
+
+    // ==========================================
+    // TRACKING LOST
+    // ==========================================
 
     void MarkTrackingLost()
     {
+        bool wasNotLost =
+            CurrentTrackingState != TrackingState.Lost;
+
         trackingReliability = 0f;
         CurrentTrackingState = TrackingState.Lost;
 
@@ -306,6 +352,32 @@ public class ParkingAlignmentData : MonoBehaviour
         recoveryReadings = 0;
 
         UpdateTrackingDashboard();
+
+        if (wasNotLost)
+        {
+            NotifyControllerTrackingState();
+        }
+    }
+
+    // ==========================================
+    // NOTIFY CONTROLLER
+    // ==========================================
+
+    void NotifyControllerTrackingState()
+    {
+        if (assessmentController == null)
+            return;
+
+        bool available =
+            CurrentTrackingState != TrackingState.Lost;
+
+        bool degraded =
+            CurrentTrackingState == TrackingState.Degraded;
+
+        assessmentController.SetTrackingStatus(
+            available,
+            degraded
+        );
     }
 
     // ==========================================
@@ -326,22 +398,32 @@ public class ParkingAlignmentData : MonoBehaviour
             switch (CurrentTrackingState)
             {
                 case TrackingState.Stable:
+
                     trackingStatusText.text = "TRACKING: STABLE";
                     trackingStatusText.color = Color.green;
+
                     break;
 
                 case TrackingState.Degraded:
+
                     trackingStatusText.text = "TRACKING: DEGRADED";
                     trackingStatusText.color = Color.yellow;
+
                     break;
 
                 case TrackingState.Lost:
+
                     trackingStatusText.text = "TRACKING: LOST";
                     trackingStatusText.color = Color.red;
+
                     break;
             }
         }
     }
+
+    // ==========================================
+    // VALIDASI ANGKA
+    // ==========================================
 
     bool IsFinite(Vector3 value)
     {
@@ -371,13 +453,22 @@ public class ParkingAlignmentData : MonoBehaviour
     void UpdateDashboard()
     {
         if (offsetXText != null)
-            offsetXText.text = $"OFFSET X : {offset_x:F2} m";
+        {
+            offsetXText.text =
+                $"OFFSET X : {offset_x:F2} m";
+        }
 
         if (offsetZText != null)
-            offsetZText.text = $"OFFSET Z : {offset_z:F2} m";
+        {
+            offsetZText.text =
+                $"OFFSET Z : {offset_z:F2} m";
+        }
 
         if (angleText != null)
-            angleText.text = $"ANGLE ERROR : {angle_error:F2}°";
+        {
+            angleText.text =
+                $"ANGLE ERROR : {angle_error:F2}°";
+        }
 
         if (boundaryText != null)
         {
