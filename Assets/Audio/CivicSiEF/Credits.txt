@@ -1,0 +1,16 @@
+Honda Civic Si Gen 4 (EF / B16A DOHC VTEC) engine audio
+
+Ignition: "Starting car recorded from inside.WAV" by magnus589, CC BY 4.0.
+https://freesound.org/people/magnus589/sounds/269480/
+https://creativecommons.org/licenses/by/4.0/
+Excerpt trimmed, filtered, faded and converted to mono.
+
+Low: "Honda CR-X - engine and exhaust sound" by Wikimedia Commons contributor (YouTube tgSYyBjm5Dc).
+https://commons.wikimedia.org/wiki/File:Honda_CR-X_-_engine_and_exhaust_sound_(YouTube_tgSYyBjm5Dc).opus
+https://creativecommons.org/licenses/by/3.0/
+
+Idle, Cruise, Mid, VTEC High, VTEC Redline: "Honda Civic Type R - engine and exhaust sound" (YouTube qxhgUfPQ4Cc).
+https://commons.wikimedia.org/wiki/File:Honda_Civic_Type_R_-_engine_and_exhaust_sound_(YouTube_qxhgUfPQ4Cc).opus
+https://creativecommons.org/licenses/by/3.0/
+
+Sections were extracted, converted to mono, filtered, level-matched, phase-locked and edited into seamless loops.
