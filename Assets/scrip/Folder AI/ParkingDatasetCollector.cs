@@ -1,24 +1,51 @@
 
-using System;
-using System.IO;
 using System.Globalization;
+using System.IO;
 using UnityEngine;
 
 public class ParkingDatasetCollector : MonoBehaviour
 {
-    [Header("Referensi Sistem Pembacaan Parkir")]
-    public ParkingAlignmentData parkingData;
+    [Header("Data Source")]
+    public AlignmentReader dataSource;
+
+    [Header("Collection Settings")]
+    public bool requireStableTracking = true;
 
     private string filePath;
 
-    void Start()
+    private AlignmentReading latestReading;
+
+    private bool hasReading;
+    private bool trackingAvailable;
+    private bool trackingDegraded;
+
+    private int totalSamples;
+
+    private void OnEnable()
+    {
+        if (dataSource != null)
+        {
+            dataSource.ReadingAvailable += HandleReading;
+            dataSource.TrackingStatusChanged += HandleTrackingStatus;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (dataSource != null)
+        {
+            dataSource.ReadingAvailable -= HandleReading;
+            dataSource.TrackingStatusChanged -= HandleTrackingStatus;
+        }
+    }
+
+    private void Start()
     {
         filePath = Path.Combine(
             Application.persistentDataPath,
             "ParkingDataset.csv"
         );
 
-        // Buat file dan header jika belum tersedia
         if (!File.Exists(filePath))
         {
             File.WriteAllText(
@@ -27,50 +54,222 @@ public class ParkingDatasetCollector : MonoBehaviour
             );
         }
 
+        // Ambil status aktual dari sumber data.
+        if (dataSource != null)
+        {
+            bool available =
+                dataSource.CurrentTrackingState !=
+                AlignmentReader.TrackingState.Lost;
+
+            bool degraded =
+                dataSource.CurrentTrackingState ==
+                AlignmentReader.TrackingState.Degraded;
+
+            HandleTrackingStatus(available, degraded);
+        }
+
         Debug.Log("Dataset tersimpan di: " + filePath);
     }
 
-    void Update()
+    // ==========================================
+    // RECEIVE MEASUREMENT
+    // ==========================================
+
+    private void HandleReading(AlignmentReading reading)
     {
-        if (parkingData == null)
+        if (!trackingAvailable)
             return;
 
-        // F6 = Rapi
+        if (requireStableTracking && trackingDegraded)
+            return;
+
+        latestReading = reading;
+        hasReading = true;
+    }
+
+    // ==========================================
+    // RECEIVE TRACKING STATUS
+    // ==========================================
+
+    private void HandleTrackingStatus(
+        bool available,
+        bool degraded
+    )
+    {
+        trackingAvailable = available;
+        trackingDegraded = available && degraded;
+
+        // Data lama tidak boleh digunakan ketika
+        // tracking hilang atau kualitasnya menurun.
+        if (!trackingAvailable ||
+            (requireStableTracking && trackingDegraded))
+        {
+            hasReading = false;
+        }
+
+        if (!trackingAvailable)
+        {
+            Debug.LogWarning(
+                "Dataset Collector: Tracking Lost. Penyimpanan dinonaktifkan."
+            );
+        }
+        else if (trackingDegraded)
+        {
+            Debug.LogWarning(
+                "Dataset Collector: Tracking Degraded."
+            );
+        }
+        else
+        {
+            Debug.Log(
+                "Dataset Collector: Tracking Stable."
+            );
+        }
+    }
+
+    // ==========================================
+    // INPUT
+    // ==========================================
+
+    private void Update()
+    {
+        if (!hasReading)
+            return;
+
+        if (!trackingAvailable)
+            return;
+
+        if (requireStableTracking && trackingDegraded)
+            return;
+
         if (Input.GetKeyDown(KeyCode.F6))
             SaveSample(0);
 
-        // F7 = Kurang Rapi
         if (Input.GetKeyDown(KeyCode.F7))
             SaveSample(1);
 
-        // F8 = Tidak Rapi
         if (Input.GetKeyDown(KeyCode.F8))
             SaveSample(2);
     }
 
-    void SaveSample(int label)
+    // ==========================================
+    // SAVE DATASET
+    // ==========================================
+
+    private void SaveSample(int label)
     {
-        string boundary = parkingData.boundary_violation ? "1" : "0";
+        if (!hasReading ||
+            !trackingAvailable ||
+            (requireStableTracking && trackingDegraded))
+        {
+            Debug.LogWarning(
+                "Data tidak disimpan: tracking belum stabil."
+            );
+
+            return;
+        }
+
+        if (label < 0 || label > 2)
+        {
+            Debug.LogWarning("Label dataset tidak valid!");
+            return;
+        }
+
+        if (!IsValidReading(latestReading))
+        {
+            Debug.LogWarning(
+                "Data tidak valid dan tidak dapat disimpan."
+            );
+
+            hasReading = false;
+            return;
+        }
+
+        string boundary =
+            latestReading.boundaryViolation ? "1" : "0";
 
         string row =
-            parkingData.offset_x.ToString("F4", CultureInfo.InvariantCulture) + "," +
-            parkingData.offset_z.ToString("F4", CultureInfo.InvariantCulture) + "," +
-            parkingData.angle_error.ToString("F4", CultureInfo.InvariantCulture) + "," +
+            latestReading.offsetX.ToString(
+                "F4", CultureInfo.InvariantCulture
+            ) + "," +
+
+            latestReading.offsetZ.ToString(
+                "F4", CultureInfo.InvariantCulture
+            ) + "," +
+
+            latestReading.angleError.ToString(
+                "F4", CultureInfo.InvariantCulture
+            ) + "," +
+
             boundary + "," +
             label + "\n";
 
-        File.AppendAllText(filePath, row);
-
-        string category = label switch
+        try
         {
-            0 => "Rapi",
-            1 => "Kurang Rapi",
-            2 => "Tidak Rapi",
-            _ => "Tidak Diketahui"
-        };
+            File.AppendAllText(filePath, row);
 
-        Debug.Log(
-            $"DATA TERSIMPAN | {category} | {row.Trim()}"
-        );
+            totalSamples++;
+
+            string category = GetCategory(label);
+
+            Debug.Log(
+                "DATA TERSIMPAN | " +
+                category +
+                " | Total: " +
+                totalSamples +
+                " | " +
+                row.Trim()
+            );
+
+            // Satu tombol hanya menyimpan satu sampel.
+            hasReading = false;
+        }
+        catch (IOException e)
+        {
+            Debug.LogError(
+                "Gagal menyimpan dataset: " + e.Message
+            );
+        }
+    }
+
+    // ==========================================
+    // DATA VALIDATION
+    // ==========================================
+
+    private bool IsValidReading(AlignmentReading reading)
+    {
+        return IsFinite(reading.offsetX) &&
+               IsFinite(reading.offsetZ) &&
+               IsFinite(reading.angleError) &&
+               reading.angleError >= 0f &&
+               reading.angleError <= 180f;
+    }
+
+    private bool IsFinite(float value)
+    {
+        return !float.IsNaN(value) &&
+               !float.IsInfinity(value);
+    }
+
+    // ==========================================
+    // LABEL CATEGORY
+    // ==========================================
+
+    private string GetCategory(int label)
+    {
+        switch (label)
+        {
+            case 0:
+                return "Rapi";
+
+            case 1:
+                return "Kurang Rapi";
+
+            case 2:
+                return "Tidak Rapi";
+
+            default:
+                return "Tidak Diketahui";
+        }
     }
 }

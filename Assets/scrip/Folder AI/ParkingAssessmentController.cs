@@ -35,7 +35,6 @@ public class ParkingAssessmentController : MonoBehaviour
     private bool trackingAvailable = false;
     private bool trackingDegraded = false;
 
-    // True jika pengguna membatalkan penilaian.
     private bool assessmentCancelled = false;
 
     public bool HasAcceptedPrediction => hasAcceptedPrediction;
@@ -45,9 +44,10 @@ public class ParkingAssessmentController : MonoBehaviour
 
     private void Start()
     {
+        // Inisialisasi UI saja.
+        // Status tracking ditentukan oleh AssessmentBridge.
         ShowWaiting("MENUNGGU TRACKING");
         UpdateConfidenceDisplay("--");
-        ShowStatus("TRACKING LOST - AI DIJEDA", Color.red);
     }
 
     // ==========================================
@@ -65,19 +65,23 @@ public class ParkingAssessmentController : MonoBehaviour
         // Tracking hilang.
         if (!trackingAvailable)
         {
-            if (wasAvailable || hasAcceptedPrediction || manualMode)
+            manualMode = false;
+
+            ClearAcceptedPrediction();
+            ResetCandidate();
+
+            nextReadingTime = 0f;
+
+            ShowWaiting("TRACKING LOST - PENILAIAN DIBATALKAN");
+            UpdateConfidenceDisplay("--");
+
+            ShowStatus(
+                "TRACKING LOST - AI DIJEDA",
+                Color.red
+            );
+
+            if (wasAvailable)
             {
-                manualMode = false;
-
-                ClearAcceptedPrediction();
-                ResetCandidate();
-
-                nextReadingTime = 0f;
-
-                ShowWaiting("TRACKING LOST - PENILAIAN DIBATALKAN");
-                UpdateConfidenceDisplay("--");
-                ShowStatus("TRACKING LOST - AI DIJEDA", Color.red);
-
                 Debug.LogWarning(
                     "Tracking hilang. Penilaian AI dibatalkan."
                 );
@@ -101,6 +105,7 @@ public class ParkingAssessmentController : MonoBehaviour
             if (assessmentCancelled)
             {
                 ShowWaiting("PENILAIAN DIBATALKAN");
+
                 ShowStatus(
                     "AI BELUM DILANJUTKAN - TEKAN RESUME",
                     Color.yellow
@@ -138,7 +143,9 @@ public class ParkingAssessmentController : MonoBehaviour
                 Color.yellow
             );
 
-            Debug.LogWarning("Tracking mengalami penurunan kualitas.");
+            Debug.LogWarning(
+                "Tracking mengalami penurunan kualitas."
+            );
         }
 
         // Degraded menjadi Stable.
@@ -174,8 +181,6 @@ public class ParkingAssessmentController : MonoBehaviour
         bool boundaryViolation
     )
     {
-        // Jangan proses jika tracking tidak tersedia,
-        // mode manual aktif, atau penilaian dibatalkan.
         if (!trackingAvailable ||
             manualMode ||
             assessmentCancelled)
@@ -200,7 +205,8 @@ public class ParkingAssessmentController : MonoBehaviour
             return;
         }
 
-        float boundaryValue = boundaryViolation ? 1f : 0f;
+        float boundaryValue =
+            boundaryViolation ? 1f : 0f;
 
         bool success = parkingAI.TryPredict(
             offsetX,
@@ -219,10 +225,21 @@ public class ParkingAssessmentController : MonoBehaviour
 
         UpdateConfidence(confidence);
 
-        // Action boundary.
+        // ======================================
+        // ACTION BOUNDARY
+        // ======================================
+
         if (confidence < minimumConfidence)
         {
             ResetCandidate();
+
+            // Hasil sebelumnya tidak boleh dianggap
+            // sebagai keputusan yang masih berlaku.
+            ClearAcceptedPrediction();
+
+            ShowWaiting(
+                "CONFIDENCE RENDAH"
+            );
 
             ShowStatus(
                 "CONFIDENCE RENDAH - MENUNGGU DATA",
@@ -232,7 +249,10 @@ public class ParkingAssessmentController : MonoBehaviour
             return;
         }
 
-        // Decision stability.
+        // ======================================
+        // DECISION STABILITY
+        // ======================================
+
         if (prediction == candidatePrediction)
         {
             stableReadings++;
@@ -241,11 +261,20 @@ public class ParkingAssessmentController : MonoBehaviour
         {
             candidatePrediction = prediction;
             stableReadings = 1;
+
+            // Jika kelas berubah, keputusan lama
+            // tidak lagi dianggap sebagai hasil terkini.
+            ClearAcceptedPrediction();
+
+            ShowWaiting(
+                "MEMERIKSA PENILAIAN BARU"
+            );
         }
 
         ShowStatus(
             "MEMERIKSA KESTABILAN: " +
-            stableReadings + "/" + requiredStableReadings,
+            stableReadings + "/" +
+            requiredStableReadings,
             Color.yellow
         );
 
@@ -261,8 +290,12 @@ public class ParkingAssessmentController : MonoBehaviour
 
     private void AcceptPrediction(int prediction)
     {
-        if (assessmentCancelled || !trackingAvailable)
+        if (assessmentCancelled ||
+            !trackingAvailable ||
+            manualMode)
+        {
             return;
+        }
 
         acceptedPrediction = prediction;
         hasAcceptedPrediction = true;
@@ -275,7 +308,10 @@ public class ParkingAssessmentController : MonoBehaviour
             predictionText.color = GetResultColor(prediction);
         }
 
-        ShowStatus("PENILAIAN AI DITERIMA", Color.green);
+        ShowStatus(
+            "PENILAIAN AI DITERIMA",
+            Color.green
+        );
 
         Debug.Log("=== KEPUTUSAN AI DITERIMA ===");
         Debug.Log("Hasil: " + result);
@@ -297,7 +333,8 @@ public class ParkingAssessmentController : MonoBehaviour
     {
         if (confidenceText != null)
         {
-            confidenceText.text = "VOTE AGREEMENT: " + value;
+            confidenceText.text =
+                "VOTE AGREEMENT: " + value;
         }
     }
 
@@ -399,7 +436,10 @@ public class ParkingAssessmentController : MonoBehaviour
             predictionText.color = GetResultColor(prediction);
         }
 
-        ShowStatus("PENILAIAN MANUAL AKTIF", Color.cyan);
+        ShowStatus(
+            "PENILAIAN MANUAL AKTIF",
+            Color.cyan
+        );
 
         Debug.Log("Penilaian manual: " + result);
     }
@@ -437,11 +477,17 @@ public class ParkingAssessmentController : MonoBehaviour
 
         if (!trackingAvailable)
         {
-            ShowStatus("TRACKING LOST - AI DIJEDA", Color.red);
+            ShowStatus(
+                "TRACKING LOST - AI DIJEDA",
+                Color.red
+            );
         }
         else
         {
-            ShowStatus("MODE AI AKTIF", Color.green);
+            ShowStatus(
+                "MODE AI AKTIF",
+                Color.green
+            );
         }
     }
 
@@ -477,7 +523,9 @@ public class ParkingAssessmentController : MonoBehaviour
             );
         }
 
-        Debug.Log("Penilaian dibatalkan oleh pengguna.");
+        Debug.Log(
+            "Penilaian dibatalkan oleh pengguna."
+        );
     }
 
     // ==========================================
@@ -531,7 +579,6 @@ public class ParkingAssessmentController : MonoBehaviour
 
     public void ResetAssessment()
     {
-        // Reset sekaligus mengaktifkan kembali mode AI.
         assessmentCancelled = false;
         manualMode = false;
 
@@ -595,7 +642,8 @@ public class ParkingAssessmentController : MonoBehaviour
                 trackingDegraded &&
                 !message.Contains("TRACKING"))
             {
-                message = "TRACKING DEGRADED | " + message;
+                message =
+                    "TRACKING DEGRADED | " + message;
             }
 
             statusText.text = message;

@@ -32,13 +32,14 @@ public class RandomForestParkingAI : MonoBehaviour
 
     [Header("Model Status")]
     public float LastConfidence { get; private set; }
+    public float LastSoftVotingScore { get; private set; }
     public bool ModelLoaded => modelLoaded;
 
     private ParkingForestData forest;
-    private bool modelLoaded = false;
+    private bool modelLoaded;
 
-    private const int CLASS_COUNT = 3;
     private const int FEATURE_COUNT = 4;
+    private const int CLASS_COUNT = 3;
 
     private void Awake()
     {
@@ -54,9 +55,12 @@ public class RandomForestParkingAI : MonoBehaviour
         modelLoaded = false;
         forest = null;
 
+        LastConfidence = 0f;
+        LastSoftVotingScore = 0f;
+
         if (modelJson == null)
         {
-            Debug.LogError("JSON belum dipasang!");
+            Debug.LogError("JSON model belum dipasang!");
             return;
         }
 
@@ -65,15 +69,6 @@ public class RandomForestParkingAI : MonoBehaviour
             forest = JsonUtility.FromJson<ParkingForestData>(
                 modelJson.text
             );
-
-            if (forest == null)
-            {
-                Debug.LogError("Gagal membaca JSON!");
-                return;
-            }
-
-            // Urutan kelas model: 0, 1, 2
-            forest.classes = new int[] { 0, 1, 2 };
         }
         catch (Exception e)
         {
@@ -81,66 +76,180 @@ public class RandomForestParkingAI : MonoBehaviour
             return;
         }
 
-        if (forest.trees == null || forest.trees.Length == 0)
+        if (forest == null ||
+            forest.classes == null ||
+            forest.trees == null)
         {
-            Debug.LogError("Data pohon tidak ditemukan!");
+            Debug.LogError("Struktur JSON tidak lengkap!");
+            forest = null;
             return;
         }
 
-        Debug.Log("=== MODEL BERHASIL DIBACA ===");
-        Debug.Log("Nama file: " + modelJson.name);
-        Debug.Log("Jumlah kelas: " + forest.classes.Length);
-        Debug.Log("Jumlah pohon: " + forest.trees.Length);
+        if (forest.classes.Length != CLASS_COUNT)
+        {
+            Debug.LogError("Jumlah kelas harus 3!");
+            forest = null;
+            return;
+        }
+
+        if (forest.trees.Length == 0)
+        {
+            Debug.LogError("Tidak ada decision tree!");
+            forest = null;
+            return;
+        }
+
+        // Pastikan kelas sesuai dengan label dataset.
+        bool hasClass0 = false;
+        bool hasClass1 = false;
+        bool hasClass2 = false;
+
+        foreach (int classId in forest.classes)
+        {
+            if (classId == 0) hasClass0 = true;
+            else if (classId == 1) hasClass1 = true;
+            else if (classId == 2) hasClass2 = true;
+            else
+            {
+                Debug.LogError("ID kelas tidak dikenal: " + classId);
+                forest = null;
+                return;
+            }
+        }
+
+        if (!hasClass0 || !hasClass1 || !hasClass2)
+        {
+            Debug.LogError("Urutan atau isi kelas JSON tidak valid!");
+            forest = null;
+            return;
+        }
+
+        // Validasi struktur semua pohon.
+        for (int t = 0; t < forest.trees.Length; t++)
+        {
+            if (!ValidateTree(forest.trees[t], t))
+            {
+                Debug.LogError("Validasi gagal pada tree " + t);
+                forest = null;
+                return;
+            }
+        }
 
         modelLoaded = true;
+
+        Debug.Log("=== RANDOM FOREST BERHASIL DIMUAT ===");
+        Debug.Log("File: " + modelJson.name);
+        Debug.Log("Jumlah kelas: " + forest.classes.Length);
+        Debug.Log("Jumlah decision tree: " + forest.trees.Length);
+        Debug.Log("Urutan kelas: " +
+            string.Join(", ", Array.ConvertAll(
+                forest.classes, x => x.ToString())));
+    }
+
+    private bool ValidateTree(ParkingTreeData tree, int treeIndex)
+    {
+        if (tree == null ||
+            tree.nodes == null ||
+            tree.nodes.Length == 0)
+            return false;
+
+        for (int i = 0; i < tree.nodes.Length; i++)
+        {
+            ParkingNodeData node = tree.nodes[i];
+
+            if (node == null)
+                return false;
+
+            if (node.feature < 0)
+            {
+                if (node.votes == null ||
+                    node.votes.Length != CLASS_COUNT)
+                    return false;
+
+                float total = 0f;
+
+                for (int c = 0; c < CLASS_COUNT; c++)
+                {
+                    float vote = node.votes[c];
+
+                    if (float.IsNaN(vote) ||
+                        float.IsInfinity(vote) ||
+                        vote < 0f)
+                        return false;
+
+                    total += vote;
+                }
+
+                if (total <= 0f ||
+                    float.IsNaN(total) ||
+                    float.IsInfinity(total))
+                    return false;
+            }
+            else
+            {
+                if (node.feature >= FEATURE_COUNT)
+                    return false;
+
+                if (float.IsNaN(node.threshold) ||
+                    float.IsInfinity(node.threshold))
+                    return false;
+
+                if (node.left < 0 ||
+                    node.left >= tree.nodes.Length ||
+                    node.right < 0 ||
+                    node.right >= tree.nodes.Length)
+                    return false;
+            }
+        }
+
+        return true;
     }
 
     // ==========================================
-    // PREDICTION
+    // PREDICTION - COMPATIBILITY
     // ==========================================
 
-    // Method lama tetap tersedia agar kompatibel
-    // dengan script lain yang memanggil Predict().
     public int Predict(
         float offsetX,
         float offsetZ,
         float angleError,
-        float boundaryViolation
-    )
+        float boundaryViolation)
     {
-        float confidence;
-
-        if (!TryPredict(
+        if (TryPredict(
             offsetX,
             offsetZ,
             angleError,
             boundaryViolation,
             out int prediction,
-            out confidence))
+            out float confidence))
         {
-            return -1;
+            return prediction;
         }
 
-        return prediction;
+        return -1;
     }
 
-    // Method baru: prediksi + vote agreement
+    // ==========================================
+    // PREDICTION - SOFT VOTING
+    // ==========================================
+
     public bool TryPredict(
         float offsetX,
         float offsetZ,
         float angleError,
         float boundaryViolation,
         out int prediction,
-        out float confidence
-    )
+        out float confidence)
     {
         prediction = -1;
         confidence = 0f;
+
         LastConfidence = 0f;
+        LastSoftVotingScore = 0f;
 
         if (!modelLoaded || forest == null)
         {
-            Debug.LogError("Model belum siap!");
+            Debug.LogError("Random Forest belum siap!");
             return false;
         }
 
@@ -152,33 +261,30 @@ public class RandomForestParkingAI : MonoBehaviour
             boundaryViolation
         };
 
-        // Validasi input
         foreach (float value in input)
         {
-            if (float.IsNaN(value) || float.IsInfinity(value))
+            if (float.IsNaN(value) ||
+                float.IsInfinity(value))
             {
                 Debug.LogError("Input AI tidak valid!");
                 return false;
             }
         }
 
-        int[] treeVotes = new int[CLASS_COUNT];
+        // Akumulasi distribusi probabilitas seluruh tree.
+        float[] softVotes = new float[CLASS_COUNT];
 
-        // Setiap pohon memberikan satu suara
+        // Jumlah tree yang memilih setiap kelas.
+        int[] hardVotes = new int[CLASS_COUNT];
+
         for (int t = 0; t < forest.trees.Length; t++)
         {
             ParkingTreeData tree = forest.trees[t];
 
-            if (tree == null || tree.nodes == null ||
-                tree.nodes.Length == 0)
-            {
-                Debug.LogError("Pohon kosong: " + t);
-                return false;
-            }
-
             int nodeIndex = 0;
             int steps = 0;
 
+            // Traversal decision tree.
             while (true)
             {
                 if (nodeIndex < 0 ||
@@ -190,30 +296,9 @@ public class RandomForestParkingAI : MonoBehaviour
 
                 ParkingNodeData node = tree.nodes[nodeIndex];
 
-                if (node == null)
-                {
-                    Debug.LogError("Node null pada pohon: " + t);
-                    return false;
-                }
-
-                // Leaf node
+                // Leaf node.
                 if (node.feature < 0)
                     break;
-
-                if (node.feature >= FEATURE_COUNT)
-                {
-                    Debug.LogError("Feature index tidak valid!");
-                    return false;
-                }
-
-                if (node.left < 0 ||
-                    node.left >= tree.nodes.Length ||
-                    node.right < 0 ||
-                    node.right >= tree.nodes.Length)
-                {
-                    Debug.LogError("Cabang node tidak valid!");
-                    return false;
-                }
 
                 if (input[node.feature] <= node.threshold)
                     nodeIndex = node.left;
@@ -224,83 +309,100 @@ public class RandomForestParkingAI : MonoBehaviour
 
                 if (steps > tree.nodes.Length)
                 {
-                    Debug.LogError("Loop node terdeteksi!");
+                    Debug.LogError("Loop pada decision tree!");
                     return false;
                 }
             }
 
-            // Ambil hasil leaf
             ParkingNodeData leaf = tree.nodes[nodeIndex];
 
-            if (leaf.votes == null ||
-                leaf.votes.Length != CLASS_COUNT)
-            {
-                Debug.LogError("Votes tidak valid pada pohon: " + t);
-                return false;
-            }
-
-            // Cari kelas dengan nilai votes tertinggi
-            int bestClass = 0;
-
-            for (int i = 0; i < CLASS_COUNT; i++)
-            {
-                float vote = leaf.votes[i];
-
-                if (float.IsNaN(vote) ||
-                    float.IsInfinity(vote) ||
-                    vote < 0f)
-                {
-                    Debug.LogError("Nilai votes tidak valid!");
-                    return false;
-                }
-
-                if (vote > leaf.votes[bestClass])
-                    bestClass = i;
-            }
-
+            // Normalisasi distribusi leaf.
             float totalLeafVotes = 0f;
 
-            for (int i = 0; i < CLASS_COUNT; i++)
-                totalLeafVotes += leaf.votes[i];
+            for (int c = 0; c < CLASS_COUNT; c++)
+                totalLeafVotes += leaf.votes[c];
 
-            if (totalLeafVotes <= 0f)
-            {
-                Debug.LogError("Leaf tidak memiliki votes!");
+            if (totalLeafVotes <= 0f ||
+                float.IsNaN(totalLeafVotes) ||
+                float.IsInfinity(totalLeafVotes))
                 return false;
+
+            int bestTreeClass = 0;
+
+            for (int c = 0; c < CLASS_COUNT; c++)
+            {
+                float probability =
+                    leaf.votes[c] / totalLeafVotes;
+
+                softVotes[c] += probability;
+
+                if (probability >
+                    leaf.votes[bestTreeClass] / totalLeafVotes)
+                {
+                    bestTreeClass = c;
+                }
             }
 
-            treeVotes[bestClass]++;
+            hardVotes[bestTreeClass]++;
         }
 
-        // Cari kelas yang paling banyak dipilih pohon
-        int bestIndex = 0;
+        // ======================================
+        // HASIL SOFT VOTING
+        // ======================================
 
-        for (int i = 1; i < CLASS_COUNT; i++)
+        int bestSoftIndex = 0;
+
+        for (int c = 1; c < CLASS_COUNT; c++)
         {
-            if (treeVotes[i] > treeVotes[bestIndex])
-                bestIndex = i;
+            if (softVotes[c] > softVotes[bestSoftIndex])
+                bestSoftIndex = c;
         }
 
-        prediction = forest.classes[bestIndex];
+        prediction = forest.classes[bestSoftIndex];
 
-        // Vote agreement, bukan probabilitas terkalibrasi
+        LastSoftVotingScore =
+            softVotes[bestSoftIndex] / forest.trees.Length;
+
+        // ======================================
+        // HASIL HARD VOTING / VOTE AGREEMENT
+        // ======================================
+
+        int bestHardIndex = 0;
+
+        for (int c = 1; c < CLASS_COUNT; c++)
+        {
+            if (hardVotes[c] > hardVotes[bestHardIndex])
+                bestHardIndex = c;
+        }
+
+        // Perbaikan:
+        // Confidence mengikuti kelas hasil Soft Voting.
         confidence =
-            (float)treeVotes[bestIndex] / forest.trees.Length;
+            (float)hardVotes[bestSoftIndex] /
+            forest.trees.Length;
 
         LastConfidence = confidence;
 
-        Debug.Log("=== HASIL RANDOM FOREST ===");
+        Debug.Log("=== RANDOM FOREST RESULT ===");
 
-        for (int i = 0; i < CLASS_COUNT; i++)
+        for (int c = 0; c < CLASS_COUNT; c++)
         {
             Debug.Log(
-                "Vote kelas " + forest.classes[i] +
-                ": " + treeVotes[i]
+                "Class " + forest.classes[c] +
+                " | Soft Vote: " + softVotes[c] /
+                forest.trees.Length +
+                " | Hard Vote: " + hardVotes[c]
             );
         }
 
-        Debug.Log("Prediksi: " + GetLabel(prediction));
-        Debug.Log("Vote Agreement: " + (confidence * 100f) + "%");
+        Debug.Log("Prediksi Soft Voting: " +
+            GetLabel(prediction));
+
+        Debug.Log("Vote Agreement: " +
+            (confidence * 100f) + "%");
+
+        Debug.Log("Soft Voting Score: " +
+            (LastSoftVotingScore * 100f) + "%");
 
         return true;
     }
@@ -334,8 +436,6 @@ public class RandomForestParkingAI : MonoBehaviour
     [ContextMenu("Test AI Prediction")]
     private void TestPrediction()
     {
-        Debug.Log("=== TEST PREDIKSI AI ===");
-
         if (!modelLoaded)
             LoadModel();
 
@@ -354,11 +454,12 @@ public class RandomForestParkingAI : MonoBehaviour
         if (success)
         {
             Debug.Log("HASIL AKHIR: " + GetLabel(result));
-            Debug.Log("CONFIDENCE: " + (confidence * 100f) + "%");
+            Debug.Log("VOTE AGREEMENT: " +
+                (confidence * 100f) + "%");
         }
         else
         {
-            Debug.LogWarning("AI gagal memberikan prediksi.");
+            Debug.LogWarning("Prediksi gagal!");
         }
     }
 }
