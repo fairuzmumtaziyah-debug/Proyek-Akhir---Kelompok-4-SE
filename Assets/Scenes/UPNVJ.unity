@@ -114600,6 +114600,7 @@ GameObject:
   - component: {fileID: 559849953}
   - component: {fileID: 559849952}
   - component: {fileID: 559849955}
+  - component: {fileID: 559849956}
   m_Layer: 0
   m_Name: Mobil_Merah
   m_TagString: Untagged
@@ -114715,6 +114716,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97810a2bfe526034e9d5ae6983fc79fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParkingLineHaptics
+--- !u!114 &559849956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 559849951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5b757541c1d7f9419c8a816fa08c82e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CivicVtecEngineAudio
+  ignition: {fileID: 8300000, guid: 0cf8fcb043384874ba74a7e4e196b5f6, type: 3}
+  engineLoops:
+  - {fileID: 8300000, guid: b729b5bbc230e1d4e9aab99abaec7cee, type: 3}
+  - {fileID: 8300000, guid: 3aba5bd5167fa4f41af01a9a70614a67, type: 3}
+  - {fileID: 8300000, guid: 496d6f812fc0d5343933192037f2503c, type: 3}
+  - {fileID: 8300000, guid: 8354f7c51708afa448aeee30f0bdbbb1, type: 3}
+  - {fileID: 8300000, guid: 243ec59e393afd946bc98e72885cac93, type: 3}
+  - {fileID: 8300000, guid: 76681e24504387b4292886439e500a8b, type: 3}
+  exhaustPosition: {x: 0, y: 0.45, z: -1.85}
+  volume: 0.8
 --- !u!1 &559877273 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -705197251584361480, guid: 4c1f5a45a9baf2847a0a08d1c9a74f12, type: 3}
@@ -164147,6 +164170,7 @@ GameObject:
   - component: {fileID: 783606471}
   - component: {fileID: 783606470}
   - component: {fileID: 783606474}
+  - component: {fileID: 783606475}
   m_Layer: 0
   m_Name: Ferrari_458_Speciale
   m_TagString: Untagged
@@ -164289,6 +164313,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97810a2bfe526034e9d5ae6983fc79fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParkingLineHaptics
+--- !u!114 &783606475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 783606469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 219d516ebbadb96418f74deca277f69f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FerrariEngineAudio
+  ignition: {fileID: 8300000, guid: 0536059b2c8a7014fbae498e18e02db8, type: 3}
+  engineLoops:
+  - {fileID: 8300000, guid: 3f4a908b627c1a54aacea80aba913b4e, type: 3}
+  - {fileID: 8300000, guid: ff3d684a0f7b8dd4a997516713ce2212, type: 3}
+  - {fileID: 8300000, guid: 03995c0a20842ac43916b1b59e6cff41, type: 3}
+  - {fileID: 8300000, guid: 17acff6834b43d4419cc12edac44cff3, type: 3}
+  - {fileID: 8300000, guid: b8c518e86da7bde4aab128127744b253, type: 3}
+  - {fileID: 8300000, guid: cbb421ec45e357e43b7663e827812062, type: 3}
+  exhaustPosition: {x: 0, y: 0.54, z: -1.9}
+  volume: 0.82
 --- !u!1 &783715201
 GameObject:
   m_ObjectHideFlags: 0
