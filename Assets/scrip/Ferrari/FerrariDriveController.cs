@@ -127,6 +127,30 @@ public sealed class FerrariDriveController : MonoBehaviour
     /// <summary>Kecepatan kendaraan dalam kilometer per jam.</summary>
     public float CurrentSpeedKmh => CurrentSpeedMps * 3.6f;
 
+    // Signed longitudinal speed, excluding lateral slip and vertical movement.
+    public float ForwardSpeedKmh => rb != null
+        ? Vector3.Dot(rb.linearVelocity, transform.forward) * 3.6f
+        : 0f;
+
+    // Direction changes use the opposite pedal as a brake while the car is moving.
+    public float AudioThrottle => Mathf.Abs(AudioDriveInput);
+
+    public float AudioDriveInput
+    {
+        get
+        {
+            float speed = ForwardSpeedKmh;
+            if ((speed > 2.88f && throttleInput < 0f) ||
+                (speed < -2.88f && throttleInput > 0f) ||
+                (handbrakeInput && Mathf.Abs(speed) >= 2f))
+            {
+                return 0f;
+            }
+
+            return Mathf.Abs(throttleInput) > 0.05f ? throttleInput : 0f;
+        }
+    }
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();

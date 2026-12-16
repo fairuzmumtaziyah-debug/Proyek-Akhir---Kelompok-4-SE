@@ -1,0 +1,18 @@
+Ferrari 458 Speciale engine audio
+
+Ignition: "Ferrari start up and drive off.WAV" by EwanPenman11, CC0 1.0.
+https://freesound.org/people/EwanPenman11/sounds/659560/
+https://creativecommons.org/publicdomain/zero/1.0/
+Excerpt trimmed, filtered, faded and converted to mono.
+
+Idle and low: "Ferrari 458 Speciale - engine and exhaust sound" by TvdL Films.
+https://commons.wikimedia.org/wiki/File:Ferrari_458_Speciale_-_engine_and_exhaust_sound_(YouTube_nltPXKAN6BI).opus
+https://www.youtube.com/watch?v=nltPXKAN6BI
+
+Pull, mid, high and redline: "Ferrari 458 Speciale with Novitec exhaust - engine and exhaust sound" by Supercars67.
+https://commons.wikimedia.org/wiki/File:Ferrari_458_Speciale_with_Novitec_exhaust_-_engine_and_exhaust_sound_(YouTube_qlNhpCLAJR4).opus
+https://www.youtube.com/watch?v=qlNhpCLAJR4
+
+The Wikimedia Commons entries list the two engine recordings under CC BY 3.0.
+https://creativecommons.org/licenses/by/3.0/
+Sections were extracted, converted to mono, filtered, pitch-stabilized, level-matched, and edited into loops.

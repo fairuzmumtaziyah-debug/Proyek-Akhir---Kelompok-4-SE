@@ -121,6 +121,30 @@ public sealed class UniversalCarDriveController : MonoBehaviour
     /// <summary>Kecepatan kendaraan dalam kilometer per jam.</summary>
     public float CurrentSpeedKmh => CurrentSpeedMps * 3.6f;
 
+    /// <summary>Kecepatan longitudinal bertanda (positif maju, negatif mundur) dalam km/j.</summary>
+    public float ForwardSpeedKmh => rb != null
+        ? Vector3.Dot(rb.linearVelocity, transform.forward) * 3.6f
+        : 0f;
+
+    public float AudioThrottle => Mathf.Abs(AudioDriveInput);
+
+    /// <summary>Input maju atau mundur untuk audio, bernilai nol saat pedal dipakai untuk mengerem.</summary>
+    public float AudioDriveInput
+    {
+        get
+        {
+            float speed = ForwardSpeedKmh;
+            if ((speed > 2.88f && throttleInput < 0f) ||
+                (speed < -2.88f && throttleInput > 0f) ||
+                (handbrakeInput && Mathf.Abs(speed) >= 2f))
+            {
+                return 0f;
+            }
+
+            return Mathf.Abs(throttleInput) > 0.05f ? throttleInput : 0f;
+        }
+    }
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
